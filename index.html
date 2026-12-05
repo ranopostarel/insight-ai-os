@@ -4,27 +4,114 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#16181E">
-  <title>Insight · Свой ИИ-агент для работы · 16.12</title>
-  <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/ios_frames.css">
-  <link rel="stylesheet" href="css/site.css">
+  <meta name="theme-color" content="#000000">
+  <title>Insight · Свой ИИ-агент для работы · 7 эпох Apple (1977 → 2026)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23005AC2'/%3E%3Cpath d='M16 6 L25 16 L16 26 L7 16 Z M16 11 L11.5 16 L16 21 L20.5 16 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/jbmono-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/hig_tokens_v4.css">
+  <link rel="stylesheet" href="css/app_v4.css">
 </head>
 <body>
-  <div id="app" class="site-root" aria-live="polite"></div>
-  <div class="talk-pill" id="talk-pill" hidden>
-    <span class="talk-pill__hint">Режим доклада · клавиши ← → и Esc</span>
-    <div class="talk-pill__controls">
-      <button class="talk-pill__btn" data-talk="prev" aria-label="Предыдущий шаг">‹</button>
-      <span class="talk-pill__label" id="talk-label">1 / 9</span>
-      <button class="talk-pill__btn" data-talk="next" aria-label="Следующий шаг">›</button>
-      <button class="talk-pill__close" data-talk="exit" aria-label="Выйти из доклада">Выйти</button>
+  <div id="stage" class="site-stage" aria-live="polite"></div>
+
+  <!-- Playful "1 second left" era upgrade overlay (hidden in prefers-reduced-motion) -->
+  <div id="upgrade-overlay" class="upgrade-overlay" hidden aria-hidden="true">
+    <div class="upgrade-card">
+      <img class="upgrade-thumb" src="assets/memes/16_macos_install_1_second_left.jpg" alt="">
+      <div class="upgrade-info">
+        <div class="upgrade-title" id="upgrade-title">Обновляемся…</div>
+        <div class="upgrade-sub" id="upgrade-sub">Осталось около 1 секунды</div>
+        <div class="upgrade-bar"><div class="upgrade-fill"></div></div>
+      </div>
     </div>
   </div>
-  <div class="ios-toast" id="toast" role="status" hidden></div>
-  <noscript>Для сайта нужен включённый JavaScript.</noscript>
-  <script src="js/content.js"></script>
-  <script src="js/ios_icons.js"></script>
-  <script src="js/app.js"></script>
+
+  <!-- Opaque Modal (Details, Tabs, Memes 17 Gallery, Calculator) -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modal-title">Подробности</h2>
+        <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">Закрыть</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox (Webinar Presenter Mode: <- -> Esc) -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр изображения на весь экран">
+    <div class="lb-top">
+      <span id="lb-counter">1 / 17</span>
+      <button type="button" class="lb-btn" data-lb-close aria-label="Закрыть просмотр">✕</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-btn" data-lb-step="-1" aria-label="Предыдущий">‹</button>
+      <img id="lb-img" class="lb-img" src="" alt="">
+      <button type="button" class="lb-btn" data-lb-step="1" aria-label="Следующий">›</button>
+    </div>
+    <div id="lb-cap" class="lb-cap"></div>
+  </div>
+
+  <div id="toast" class="site-toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <style>
+      html, body { overflow: auto !important; height: auto !important; background: #FFFFFF !important; }
+      .site-stage { display: none !important; }
+    </style>
+    <main class="nojs-wrap">
+      <div class="nojs-inner">
+        <section class="nojs-card">
+          <span class="nojs-badge">Среда, 16.12 · 12:00 МСК · 150 мин (2,5 часа) · Без кода</span>
+          <h1>Свой ИИ-агент для работы — 7 эпох Apple (1977 → 2026)</h1>
+          <p>Для интерактивных переходов 7 эпох Apple, приколов, галереи из 17 мемов и встроенных видеоплееров включите JavaScript. Полная текстовая версия всех 11 блоков программы доступна ниже.</p>
+        </section>
+
+        <section class="nojs-card">
+          <h2>Блоки 1–2 · Apple II (1977): старт, уровни C / B / A и подготовка за 5 минут</h2>
+          <p>Маршрут: 30–50 мин презентация и живые кейсы → 90 мин практика на чистой оболочке <code>insight-agent-starter</code> (<code>CLAUDE.md</code> + <code>AGENTS.md</code>, без Telegram-моста на старте) → 15 мин запуск и шпаргалка.</p>
+          <ul>
+            <li><strong>C · Новичок:</strong> вообще не в теме — хочу понять с нуля и без боли.</li>
+            <li><strong>B · Веб-чат:</strong> пишу в ChatGPT, но ручной копипаст уже бесит.</li>
+            <li><strong>A · Агент:</strong> уже есть свой агент — ищу MCP, архитектуру памяти и рабочие ссылки.</li>
+            <li><strong>Подготовка:</strong> Claude (поддерживаемая локация, Free/Pro), ChatGPT или Gemini CLI; ноутбук macOS (Терминал) или Windows (PowerShell); бесплатный аккаунт GitHub.</li>
+          </ul>
+        </section>
+
+        <section class="nojs-card">
+          <h2>Блок 3 · System 1 (1984) → Platinum (1997) → Snow Leopard (2009): 8 живых кейсов</h2>
+          <ul>
+            <li><strong>1984 System 1 (веб и вёрстка):</strong> калькулятор смет за вечер; двуязычный сайт <a href="https://3up.works">3up.works</a>; газета HTML/PDF из одного сообщения.</li>
+            <li><strong>1997 Platinum (сводки и личное):</strong> утренняя сводка в 10:00 (прайсы <code>vendors_2026</code>, проекты «Альфа» и «Бета»), вечерний разбор чатов в 19:30, тренажёр Notion, билеты и английский ПН/ЧТ 18:00.</li>
+            <li><strong>2009 Snow Leopard (4 видеокейса):</strong> 3D-погоня и SFX в Blender Python, 2D-анимация Python без нейросетей, повтор 2D-моушена 1:1, кинетическая типографика (16:9 / 9:16 / 1:1).</li>
+          </ul>
+        </section>
+
+        <section class="nojs-card">
+          <h2>Блоки 4–5 · OS X Yosemite (2014): Веб-чат vs Свой агент и 5 честных границ</h2>
+          <p>Агент помнит правила на диске (<code>~/my-agent</code>), сам берёт файлы и работает по расписанию. 5 границ человека: идея и стратегия, вкус и финальный взгляд, понятные правила на входе, внешние действия только после «ок», NDA и локальность.</p>
+        </section>
+
+        <section class="nojs-card">
+          <h2>Блоки 6–9 · macOS Sequoia (2024): практика, GitHub без git, 7 сфер и челлендж</h2>
+          <ul>
+            <li><strong>Проверенные каталоги навыков (2026):</strong> <a href="https://github.com/anthropics/skills">anthropics/skills</a>, <a href="https://agentskills.io/home">agentskills.io</a>, <a href="https://www.skills.sh/">skills.sh</a> (Gen + Socket + Snyk), <a href="https://github.com/openai/plugins">openai/plugins</a>.</li>
+            <li><strong>GitHub без git:</strong> <code>Use this template</code> → Private → <code>Upload files</code> (проверить скрытые файлы, включить 2FA, до 100 файлов / 25 МБ).</li>
+            <li><strong>7 сфер на 10–20 мин:</strong> маркетинг, дизайн, продажи, HR, финансы, учёба, быт + вайбкодинг-челлендж 15–20 мин в эфире.</li>
+          </ul>
+        </section>
+
+        <section class="nojs-card">
+          <h2>Блоки 10–11 · macOS 26 Tahoe Liquid Glass (2026): поддержка, подарок и 3 шага</h2>
+          <p><strong>Команды дня:</strong> <code>/compact</code>, <code>/clear</code>, <code>/new</code>, <code>/stop</code>, «Запомни, что…», «Мы это обсуждали?». Диагностика: <code>setup/check.sh</code> / <code>check.ps1</code>.</p>
+          <p><strong>Подарок (CC BY 4.0):</strong> навык редактуры Людмилы Сарычевой и Никиты Архипова — <a href="https://github.com/N1arko/redaktura-skills">github.com/N1arko/redaktura-skills</a> (релиз <code>v0.4.0</code>, 6 навыков, 0 скриптов) · <a href="https://gladlax.ru">gladlax.ru</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+          <p><strong>Материалы остаются у команды:</strong> PDF, сайт и только официальные ссылки.</p>
+        </section>
+      </div>
+    </main>
+  </noscript>
+
+  <script src="js/wallpapers_and_icons_v4.js"></script>
+  <script src="js/content_v4.js"></script>
+  <script src="js/app_v4.js"></script>
 </body>
 </html>
