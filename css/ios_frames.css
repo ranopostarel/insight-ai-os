@@ -1,0 +1,1448 @@
+/* AUTO: ios_common.css */
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400 800;
+  src: url('../assets/fonts/golos-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400 800;
+  src: url('../assets/fonts/golos-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 800;
+  src: url('../assets/fonts/jbmono-cyrillic.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 800;
+  src: url('../assets/fonts/jbmono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'Helvetica Neue', 'Golos Text', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Classic iOS 4/5/6 Glossy Black Status Bar */
+.ios-statusbar {
+  position: relative;
+  z-index: 100;
+  height: 28px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    rgba(52, 56, 64, 0.92) 0%,
+    rgba(22, 24, 30, 0.94) 50%,
+    rgba(10, 12, 16, 0.96) 51%,
+    rgba(24, 26, 32, 0.94) 100%
+  );
+  border-bottom: 1px solid rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 0, 0, 0.35);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75);
+}
+
+.sb-left, .sb-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* Iconic iOS 4-6 Blue-Steel Water Droplets Wallpaper */
+.ios-wallpaper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 90% 65% at 50% 18%, rgba(140, 192, 232, 0.42), transparent 68%),
+    radial-gradient(ellipse 70% 55% at 20% 78%, rgba(58, 108, 152, 0.35), transparent 65%),
+    radial-gradient(ellipse 65% 55% at 85% 75%, rgba(84, 140, 184, 0.28), transparent 65%),
+    linear-gradient(180deg, #5A82A6 0%, #3E6588 38%, #2B4C6B 72%, #1D354D 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.droplets-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Authentic iOS 5/6 Skeuomorphic App Icon */
+.ios-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+  z-index: 5;
+}
+
+.ios-icon {
+  position: relative;
+  border-radius: 22.5%;
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.52),
+    0 4px 8px rgba(0, 0, 0, 0.38),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 2px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Classic Scott Forstall top curved glass gloss arc */
+.ios-icon::after {
+  content: '';
+  position: absolute;
+  top: -38%;
+  left: -18%;
+  width: 136%;
+  height: 82%;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.24) 68%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.ios-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Classic red glossy notification badge */
+.ios-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FF6B6B 0%, #E62222 50%, #B80D0D 100%);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.ios-app-label {
+  color: #FFFFFF;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85), 0 1px 1px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+}
+
+/* Classic iOS 5/6 Page Indicator Dots */
+.ios-page-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 10;
+}
+
+.ios-page-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.ios-page-dot.is-active {
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Classic iOS 4-6 3D Glass Shelf Dock */
+.ios-dock-wrap {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ios-dock-shelf {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ios-dock-glass {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(225, 238, 250, 0.46) 0%,
+    rgba(175, 200, 224, 0.34) 55%,
+    rgba(120, 148, 175, 0.42) 100%
+  );
+  border-top: 1.5px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.32),
+    0 -4px 20px rgba(0, 0, 0, 0.25);
+  transform-origin: bottom center;
+  transform: perspective(460px) rotateX(28deg);
+  border-radius: 12px 12px 0 0;
+}
+
+.ios-dock-edge {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0;
+  height: 7px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(195, 212, 228, 0.72) 55%,
+    rgba(95, 115, 136, 0.85) 100%
+  );
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.ios-dock-icons {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Soft glass reflection under dock icons */
+.ios-dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ios-reflection {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) scaleY(-0.42);
+  opacity: 0.26;
+  filter: blur(1px);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Classic iOS 5/6 Linen Dark Texture */
+.ios-linen {
+  background-color: #262C36;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.028) 0px,
+      rgba(255, 255, 255, 0.028) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.065) 0px,
+      rgba(0, 0, 0, 0.065) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(120, 145, 175, 0.14), transparent 70%);
+}
+
+/* AUTO: 01_home_desktop */
+
+
+
+    .home-stage {
+      flex: 1;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 80px 0;
+    }
+
+    /* Classic iOS 5 Glossy Notification Banner (introduces workshop immediately) */
+    .ios-banner {
+      width: 820px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: linear-gradient(
+        180deg,
+        rgba(56, 64, 78, 0.86) 0%,
+        rgba(28, 34, 44, 0.90) 50%,
+        rgba(18, 22, 30, 0.94) 51%,
+        rgba(26, 32, 42, 0.90) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #FFFFFF;
+    }
+
+    .ios-banner__mini-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    .ios-banner__text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ios-banner__kicker {
+      font-size: 14px;
+      font-weight: 700;
+      color: #B8DCFF;
+      letter-spacing: 0.01em;
+    }
+
+    .ios-banner__title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.015em;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    .ios-banner__sub {
+      font-size: 15px;
+      font-weight: 500;
+      color: rgba(235, 242, 250, 0.88);
+    }
+
+    .ios-banner__cta {
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #6EB6FF 0%, #3182E6 50%, #1F68CC 51%, #2874DA 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+    }
+
+    /* Classic iPad 4x2 App Grid */
+    .ipad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 150px);
+      gap: 44px 72px;
+      justify-content: center;
+      align-content: center;
+      margin: 12px 0 8px;
+    }
+
+    .ipad-grid .ios-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 25px;
+    }
+
+    .ipad-grid .ios-app-label {
+      font-size: 17px;
+    }
+
+    /* Desktop iPad 3D Glass Shelf Dock */
+    .dock-desktop {
+      width: 780px;
+      height: 154px;
+      padding-bottom: 18px;
+    }
+
+    .dock-desktop .ios-dock-glass {
+      height: 82px;
+      bottom: 6px;
+    }
+
+    .dock-desktop .ios-dock-icons {
+      gap: 54px;
+      margin-bottom: 8px;
+    }
+
+    .dock-desktop .ios-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+    }
+
+    .dock-desktop .ios-app-label {
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .dock-desktop .ios-reflection {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      top: 72px;
+    }
+  
+/* AUTO: 02_app_notes_workshop (черновой слот, финал после АД) */
+
+
+
+    .notes-app {
+      width: 1440px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+      background: #2C1A0E;
+    }
+
+    /* Classic iOS 5/6 Stitched Leather Header */
+    .leather-bar {
+      position: relative;
+      height: 68px;
+      flex: 0 0 68px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 2px,
+          transparent 2px,
+          transparent 4px
+        ),
+        linear-gradient(180deg, #6E462B 0%, #4E2F1B 48%, #3A2111 100%);
+      border-bottom: 3px solid #221208;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 220, 185, 0.25),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+      z-index: 40;
+    }
+
+    .leather-bar::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 6px;
+      height: 0;
+      border-bottom: 1.5px dashed rgba(212, 168, 122, 0.42);
+      pointer-events: none;
+    }
+
+    .leather-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #F8EFE2;
+      text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 230, 195, 0.16);
+      letter-spacing: -0.01em;
+    }
+
+    .ios-nav-btn {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9px;
+      background: linear-gradient(
+        180deg,
+        #8D6242 0%,
+        #664228 49%,
+        #52321C 51%,
+        #613D24 100%
+      );
+      border: 1px solid #261409;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 228, 198, 0.36),
+        0 1px 0 rgba(255, 220, 180, 0.18),
+        0 3px 6px rgba(0, 0, 0, 0.35);
+      color: #FFF8EE;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    .ios-nav-btn--primary {
+      background: linear-gradient(
+        180deg,
+        #6EB8FF 0%,
+        #2D7EE0 49%,
+        #1D65C4 51%,
+        #2772D4 100%
+      );
+      border-color: #103A75;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 3px 8px rgba(0, 0, 0, 0.38);
+    }
+
+    /* iPad Split View */
+    .notes-split {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Torn stub edge of previously torn sheets under leather bar */
+    .torn-edge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      z-index: 35;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 2px rgba(66, 40, 14, 0.24));
+    }
+
+    /* Left Sidebar: Notes Index */
+    .notes-sidebar {
+      width: 332px;
+      flex: 0 0 332px;
+      position: relative;
+      background: linear-gradient(180deg, #F6ECC8 0%, #EFE2B5 100%);
+      border-right: 1.5px solid #B59D6B;
+      box-shadow: inset -8px 0 16px rgba(84, 58, 24, 0.16);
+      display: flex;
+      flex-direction: column;
+      padding-top: 8px;
+    }
+
+    .sidebar-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1.5px solid #D1BE8B;
+      font-size: 15px;
+      font-weight: 800;
+      color: #6B4D2B;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .note-row {
+      padding: 18px 22px;
+      border-bottom: 1px solid #D9C898;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #46331E;
+    }
+
+    .note-row.is-active {
+      background: linear-gradient(180deg, #E8D08C 0%, #DEC172 100%);
+      border-top: 1px solid #C4A558;
+      border-bottom: 1px solid #B39344;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.55);
+      color: #2A1B0C;
+    }
+
+    .note-row__title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .note-row__meta {
+      font-size: 14px;
+      font-weight: 500;
+      color: #765B3A;
+    }
+
+    .note-row.is-active .note-row__meta {
+      color: #4E371B;
+    }
+
+    /* Right Sheet: Tactile iPad Notes Paper (1108 x 804) */
+    .notes-paper {
+      flex: 1;
+      position: relative;
+      background-color: #FCF7E3;
+      background-image:
+        radial-gradient(ellipse 90% 60% at 62% 20%, rgba(255, 253, 244, 0.65), transparent 72%),
+        linear-gradient(90deg, rgba(84, 54, 22, 0.12) 0px, rgba(84, 54, 22, 0.04) 14px, transparent 34px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Subtle warm paper grain overlay */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.036;
+      pointer-events: none;
+      z-index: 25;
+      mix-blend-mode: multiply;
+    }
+
+    /* Spine shadow from leather binding */
+    .notes-paper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(64, 38, 16, 0.16), transparent);
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    /* TIER 1: Unruled Clean Header (146px) */
+    .paper-head {
+      position: relative;
+      z-index: 10;
+      flex: 0 0 146px;
+      height: 146px;
+      padding: 26px 44px 12px 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .paper-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      color: #8A5E30;
+      line-height: 20px;
+    }
+
+    .paper-meta__date {
+      font-weight: 700;
+      letter-spacing: 0.005em;
+    }
+
+    .paper-meta__author {
+      font-weight: 600;
+    }
+
+    .paper-h1 {
+      font-family: 'Golos Text', 'Helvetica Neue', sans-serif;
+      font-size: 45px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #23180D;
+      white-space: nowrap;
+    }
+
+    .paper-sub {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: #4E3B28;
+      white-space: nowrap;
+    }
+
+    /* TIER 2: Native 16:9 Photo Attachment + iOS Grouped Spec Card (335px) */
+    .paper-hero-row {
+      position: relative;
+      z-index: 10;
+      flex: 0 0 335px;
+      height: 335px;
+      padding: 2px 44px 18px 100px;
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+    }
+
+    /* Native iOS 5/6 straight 16:9 photo attachment (0 deg, no polaroid, no tape) */
+    .ios-photo-frame {
+      position: relative;
+      flex: 0 0 560px;
+      width: 560px;
+      height: 315px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #1B140E;
+      border: 1px solid rgba(56, 36, 14, 0.28);
+      box-shadow:
+        0 10px 24px rgba(52, 34, 14, 0.22),
+        0 2px 6px rgba(52, 34, 14, 0.14);
+    }
+
+    .ios-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 6px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 0 0 1px rgba(255, 248, 232, 0.12);
+      pointer-events: none;
+    }
+
+    .ios-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 43%;
+      transform: scale(1.37);
+      transform-origin: 49% 46%;
+      display: block;
+    }
+
+    /* Native iOS 5/6 Warm Grouped Parchment Spec Card (380 x 315) */
+    .ios-spec-card {
+      flex: 1;
+      height: 315px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #F6EBC9 0%, #EFE1B5 100%);
+      border: 1px solid #CBB684;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 252, 240, 0.8),
+        0 2px 6px rgba(72, 48, 20, 0.09);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .spec-item {
+      flex: 1;
+      padding: 0 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      position: relative;
+    }
+
+    .spec-item + .spec-item {
+      border-top: 1px solid rgba(155, 130, 84, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 252, 240, 0.65);
+    }
+
+    .spec-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8A5E30;
+    }
+
+    .spec-value {
+      font-size: 19.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #24190E;
+      line-height: 1.2;
+    }
+
+    .spec-note {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #5A452C;
+      line-height: 1.25;
+    }
+
+    /* TIER 3: Ruled Notes Section — Strict 44px Baseline Lock (267px) */
+    .paper-ruled {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      padding: 0 44px 0 100px;
+      border-top: 1px solid rgba(164, 148, 108, 0.42);
+      background-image:
+        repeating-linear-gradient(
+          180deg,
+          transparent 0px,
+          transparent 43px,
+          rgba(164, 148, 108, 0.36) 43px,
+          rgba(164, 148, 108, 0.36) 44px
+        );
+      background-position: 0 0;
+    }
+
+    /* Double Red Margin Line inside ruled zone (left: 52px, 43px clean gap to 100px module) */
+    .ruled-margin-red {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 52px;
+      width: 5px;
+      border-left: 1.5px solid rgba(214, 92, 92, 0.50);
+      border-right: 1.5px solid rgba(214, 92, 92, 0.50);
+      pointer-events: none;
+    }
+
+    .ruled-row {
+      height: 44px;
+      line-height: 44px;
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+      /* Shift text slightly up so descenders sit cleanly above the 43-44px rule */
+      transform: translateY(-2px);
+    }
+
+    .ruled-row--lead {
+      font-size: 17px;
+      font-weight: 700;
+      color: #8A5E30;
+      letter-spacing: 0.005em;
+    }
+
+    .ruled-row--item {
+      font-size: 20px;
+      font-weight: 600;
+      color: #281C10;
+      gap: 16px;
+    }
+
+    .ruled-row--muted {
+      font-size: 18px;
+      font-weight: 500;
+      color: #5C462D;
+      gap: 16px;
+    }
+
+    .ruled-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #A8442A;
+      width: 26px;
+      flex-shrink: 0;
+    }
+
+    /* TIER 4: Native iPad Notes Bottom Paper Stack + Toolbar (56px) */
+    .notes-footer {
+      position: relative;
+      z-index: 20;
+      flex: 0 0 56px;
+      height: 56px;
+      padding: 0 44px 0 100px;
+      background: linear-gradient(180deg, #F4E9C4 0%, #E8D9A8 100%);
+      border-top: 1.5px solid #CBB682;
+      box-shadow:
+        0 -2px 0 #FCF7E3,
+        0 -3px 0 rgba(164, 144, 102, 0.45),
+        0 -5px 0 #F9F2D8,
+        0 -6px 0 rgba(164, 144, 102, 0.30),
+        inset 0 1px 0 rgba(255, 252, 240, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 700;
+      color: #6B4E2C;
+    }
+
+    .notes-pager {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pager-btn {
+      width: 34px;
+      height: 30px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #FBF4DC 0%, #E7D7A6 100%);
+      border: 1px solid #BDA670;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 1px 2px rgba(72, 48, 20, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #5C4224;
+      line-height: 1;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .pager-btn.is-disabled {
+      opacity: 0.48;
+    }
+
+    .pager-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: #5C4224;
+      min-width: 54px;
+      text-align: center;
+      text-shadow: 0 1px 0 rgba(255, 252, 240, 0.75);
+    }
+  
+/* AUTO: 03_app_cases */
+
+
+
+    .cases-app {
+      width: 1440px;
+      height: 900px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Classic iOS 5/6 Brushed Silver Metallic Navigation Bar */
+    .metal-bar {
+      height: 62px;
+      flex: 0 0 62px;
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(
+        180deg,
+        #F4F6F8 0%,
+        #D5DAE1 48%,
+        #C3C9D2 52%,
+        #B1B8C3 100%
+      );
+      border-bottom: 1.5px solid #6E7682;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        0 4px 14px rgba(0, 0, 0, 0.42);
+      z-index: 30;
+    }
+
+    .metal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #2B313B;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      letter-spacing: -0.015em;
+    }
+
+    .metal-btn {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 9px;
+      background: linear-gradient(
+        180deg,
+        #EAECEF 0%,
+        #C7CDD6 49%,
+        #B5BCC7 51%,
+        #C0C6D0 100%
+      );
+      border: 1px solid #6F7784;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.55);
+      color: #262C36;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .metal-btn--blue {
+      background: linear-gradient(
+        180deg,
+        #6FB9FF 0%,
+        #2D7EE0 49%,
+        #1C64C2 51%,
+        #2670D2 100%
+      );
+      border-color: #134487;
+      color: #FFFFFF;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Dark Linen Stage */
+    .cases-stage {
+      flex: 1;
+      padding: 26px 56px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* Skeuomorphic Brushed Aluminum & Glass Video Player */
+    .retro-player {
+      width: 1120px;
+      border-radius: 16px;
+      padding: 12px;
+      background: linear-gradient(180deg, #4B525E 0%, #2C313A 50%, #1B1E24 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 28px 54px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .player-viewport {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #080A0D;
+      border: 1px solid #000000;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .player-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Top-left glossy QuickTime badge */
+    .player-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(46, 50, 58, 0.84) 0%, rgba(18, 20, 26, 0.90) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #5BE348;
+      box-shadow: 0 0 8px rgba(91, 227, 72, 0.8);
+    }
+
+    /* Iconic iOS 5 / QuickTime Translucent Glossy Black HUD */
+    .qt-hud {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 78px;
+      padding: 0 24px;
+      border-radius: 16px;
+      background: linear-gradient(
+        180deg,
+        rgba(72, 76, 86, 0.86) 0%,
+        rgba(34, 38, 46, 0.90) 48%,
+        rgba(16, 18, 24, 0.94) 50%,
+        rgba(24, 26, 32, 0.92) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #FFFFFF;
+    }
+
+    .qt-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qt-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06));
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    .qt-btn--play {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(180deg, #F4F7FA 0%, #C6CDD6 52%, #9EA6B2 100%);
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55), inset 0 1px 0 #FFFFFF;
+    }
+
+    .qt-timeline {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #E6ECF5;
+    }
+
+    .qt-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 5px;
+      background: #101318;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    .qt-fill {
+      width: 38%;
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #74C4FF 0%, #2478E0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    /* Classic Chrome Spherical Scrubber Knob */
+    .qt-knob {
+      position: absolute;
+      left: 38%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #D8DEE6 45%, #8E96A3 100%);
+      border: 1px solid rgba(0, 0, 0, 0.55);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .qt-vol {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qt-vol-track {
+      width: 68px;
+      height: 7px;
+      border-radius: 4px;
+      background: #111419;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+    }
+
+    .qt-vol-fill {
+      width: 72%;
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #DCE3EC, #99A3B2);
+    }
+
+    /* Bottom 4-Case Shelf */
+    .cases-shelf {
+      width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .case-card {
+      border-radius: 12px;
+      padding: 9px;
+      background: linear-gradient(180deg, rgba(66, 73, 86, 0.85) 0%, rgba(36, 41, 50, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .case-card.is-active {
+      border-color: #6BB8FF;
+      box-shadow:
+        0 0 0 2px rgba(82, 168, 255, 0.65),
+        0 12px 26px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: linear-gradient(180deg, rgba(60, 88, 124, 0.92) 0%, rgba(34, 52, 78, 0.95) 100%);
+    }
+
+    .case-thumb {
+      position: relative;
+      height: 116px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.65);
+    }
+
+    .case-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .case-dur {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(12, 15, 20, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .case-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0 2px;
+    }
+
+    .case-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    .case-sub {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #C4CEDB;
+    }
+  
+/* AUTO: 04_home_mobile */
+
+
+
+    .is-mobile .ios-statusbar {
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12px;
+    }
+
+    .mobile-stage {
+      flex: 1;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 18px 0;
+    }
+
+    /* Classic iPhone 4S 4x2 Icon Grid */
+    .iphone-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px 12px;
+      justify-items: center;
+    }
+
+    .iphone-grid .ios-app {
+      gap: 7px;
+    }
+
+    .iphone-grid .ios-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 15px;
+    }
+
+    .iphone-grid .ios-badge {
+      min-width: 22px;
+      height: 22px;
+      font-size: 12px;
+      top: -6px;
+      right: -6px;
+      border-width: 2px;
+    }
+
+    .iphone-grid .ios-app-label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Classic iOS 5 Glass Notification Card on Home Screen */
+    .mobile-card {
+      width: 100%;
+      padding: 16px 16px;
+      border-radius: 16px;
+      background: linear-gradient(
+        180deg,
+        rgba(56, 66, 82, 0.86) 0%,
+        rgba(26, 33, 44, 0.90) 50%,
+        rgba(16, 20, 28, 0.94) 51%,
+        rgba(24, 30, 40, 0.92) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #FFFFFF;
+    }
+
+    .mobile-card__top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-card__icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+    }
+
+    .mobile-card__date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #B4DBFF;
+    }
+
+    .mobile-card__title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #FFFFFF;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+    }
+
+    .mobile-card__sub {
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: rgba(235, 242, 250, 0.90);
+    }
+
+    .mobile-card__btn {
+      align-self: stretch;
+      height: 48px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #6EB8FF 0%, #2D7EE0 50%, #1C64C2 51%, #2670D2 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 3px 8px rgba(0, 0, 0, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    /* Classic iPhone 4S 3D Glass Shelf Dock */
+    .dock-mobile {
+      width: 390px;
+      height: 122px;
+      padding-bottom: 14px;
+    }
+
+    .dock-mobile .ios-dock-glass {
+      left: 6px;
+      right: 6px;
+      height: 68px;
+      bottom: 6px;
+    }
+
+    .dock-mobile .ios-dock-edge {
+      left: 0;
+      right: 0;
+      height: 6px;
+    }
+
+    .dock-mobile .ios-dock-icons {
+      gap: 22px;
+      margin-bottom: 4px;
+    }
+
+    .dock-mobile .ios-app {
+      gap: 6px;
+    }
+
+    .dock-mobile .ios-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 15px;
+    }
+
+    .dock-mobile .ios-app-label {
+      font-size: 12.5px;
+    }
+
+    .dock-mobile .ios-reflection {
+      width: 66px;
+      height: 66px;
+      border-radius: 15px;
+      top: 48px;
+    }
+  
