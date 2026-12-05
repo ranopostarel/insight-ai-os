@@ -1,7 +1,6 @@
 /* ==========================================================================
-   INSIGHT AI OS v7 (v5 «Повеселее, проще и с приколами»)
-   7 Apple Eras (1977->2026) + iOS 26 Safari + 17 Clean Memes + Lightbox
-   Airy Visual First Layer + 100% of 11 Blocks in 1-Click Tabs & No-JS
+   INSIGHT AI OS v7 (v5b) — 7 Apple Eras (1977->2026) + 8-Slide Mobile Deck
+   Per-Slide Memes with Single-Image Zoom (ZERO Meme Gallery), Airy Visual Layer
    ========================================================================== */
 
 (function () {
@@ -32,9 +31,8 @@
     seqPanicChecked: false,
     vibeIdeaIdx: -1,
     tahoeTab: 'gift',       // 'gift' | 'stuck' | 'links'
-    tahoeMemePick: 0,       // 0 -> m15, 1 -> m37, 2 -> m39
+    tahoeMemePick: 0,       // 0 -> m15 (mob) / m37 (desk), 1 -> m37/m39, 2 -> m39/m10
     sarychevaExIdx: 0,
-    mobileTab: 'eras',
     isMobile: window.innerWidth <= 768,
     modalOpen: false,
     lightboxOpen: false,
@@ -131,7 +129,7 @@
   }
 
   /* ========================================================================
-     FULLSCREEN LIGHTBOX (Any image/meme clickable; arrows <- -> and Esc)
+     FULLSCREEN LIGHTBOX (Single Image / Meme Zoom on Click — No Gallery)
      ======================================================================== */
 
   function openLightbox(items, startIdx) {
@@ -148,7 +146,9 @@
     lbImg.src = it.src;
     lbImg.alt = it.title || it.caption || 'Изображение';
     lbCap.textContent = it.caption || it.title || '';
-    lbCounter.textContent = `${state.lightboxIdx + 1} / ${state.lightboxItems.length}`;
+    const multi = state.lightboxItems.length > 1;
+    lbCounter.textContent = multi ? `${state.lightboxIdx + 1} / ${state.lightboxItems.length}` : (it.title || 'Просмотр');
+    lightboxEl.querySelectorAll('[data-lb-step]').forEach((btn) => { btn.hidden = !multi; });
   }
 
   function stepLightbox(dir) {
@@ -160,17 +160,6 @@
   function closeLightbox() {
     lightboxEl.hidden = true;
     state.lightboxOpen = false;
-  }
-
-  function openMemeGallery() {
-    const cards = MEMES_17.map((m, idx) => `
-      <button type="button" class="meme-gal-item" data-open-meme-idx="${idx}">
-        <img class="meme-gal-img" src="${m.src}" alt="${esc(m.title)}">
-        <span class="meme-gal-cap">${idx + 1}. ${m.title}</span>
-      </button>`).join('');
-    openModal('Галерея мемов вебинара (17 без водяных знаков)', `
-      <p>Нажмите на любой мем, чтобы показать его залу на весь экран (в лайтбоксе работают стрелки ← → и Esc).</p>
-      <div class="memes-gallery-grid">${cards}</div>`);
   }
 
   /* ========================================================================
@@ -196,10 +185,7 @@
           <div class="a2-bar">
             <span>] INSIGHT // 1977 APPLE II CRT</span>
             <nav class="a2-years" aria-label="Шкала 7 эпох">${yearsHtml}</nav>
-            <div style="display:flex;align-items:center;gap:10px;">
-              <button type="button" class="a2-yr-btn" style="border-color:#32FF32;" data-action="open-memes">[МЕМЫ: 17]</button>
-              <span>ЭПОХА 1/7 · БЛОКИ 1–2</span>
-            </div>
+            <span>ЭПОХА 1/7 · БЛОКИ 1–2</span>
           </div>
 
           <div class="a2-v5-grid">
@@ -231,7 +217,7 @@
               </button>
 
               <button type="button" class="a2-crt-card meme-trigger" data-open-meme-idx="0">
-                <div class="a2-crt-cap"><span>РЕАЛЬНОСТЬ 2026 // МЕМ 01 ИЗ 17</span><span>[УВЕЛИЧИТЬ]</span></div>
+                <div class="a2-crt-cap"><span>РЕАЛЬНОСТЬ 2026 // СЛАЙД 1</span><span>[УВЕЛИЧИТЬ]</span></div>
                 <div class="a2-crt-media" style="background:#FFFFFF;">
                   <img class="meme-img-contain" src="assets/memes/06_talking_to_computer_before_now.jpg" alt="Мем: Я раньше / Я сейчас разговариваю с компьютером">
                 </div>
@@ -277,7 +263,6 @@
         <header class="s1-menubar">
           <span style="display:inline-flex;">${H.MENU_EMBLEM_SVG}</span>
           <span>Файл</span><span>Правка</span><span>Вид</span><span>Спец.</span>
-          <button type="button" style="margin-left:auto;border:1.5px solid #000;padding:0 8px;font-size:12px;font-weight:800;" data-action="open-memes">Мемы (17)</button>
         </header>
 
         <aside class="s1-desk-icons" aria-hidden="true">
@@ -312,7 +297,7 @@
               <article class="s1-card">
                 <div class="s1-card-k"><span>КЕЙС 02 · <a href="https://3up.works" target="_blank" rel="noopener noreferrer">3UP.WORKS</a></span><span>RU/EN</span></div>
                 <button type="button" class="s1-media-wrap meme-trigger" data-lb-src="assets/3up_site_0.jpeg" data-lb-cap="Кейс 02: двуязычный сайт студии 3up.works и веб-презентации по промпту">
-                  <img class="meme-img-cover s1-card-img" src="assets/3up_site_0.jpeg" alt="Сайт студии 3up.works">
+                  <img class="meme-img-contain s1-card-img" src="assets/3up_site_0.jpeg" alt="Сайт студии 3up.works">
                   <span class="zoom-pill">На весь экран</span>
                 </button>
                 <div class="s1-card-t">Сайт студии и презы по промпту</div>
@@ -511,7 +496,6 @@
                   <button type="button" class="pt-tab${state.ptTab === 'evening' ? ' is-active' : ''}" data-pt-tab="evening">Вечер 19:30</button>
                   <button type="button" class="pt-tab${state.ptTab === 'personal' ? ' is-active' : ''}" data-pt-tab="personal">Личное</button>
                 </div>
-                <button type="button" class="pt-btn" data-action="open-memes">Мемы (17)</button>
               </div>
 
               ${bodyMain}
@@ -526,7 +510,7 @@
 
         <div class="pt-control-strip" aria-label="Control Strip">
           <span>Control Strip</span><span>|</span>
-          <button type="button" style="font-weight:700;text-decoration:underline;" data-action="open-memes">Мемы (17)</button>
+          <span>Сводки 10:00 / 19:30</span>
           <span>|</span><span>Ср 16.12 · 12:00</span>
         </div>
       </div>`;
@@ -552,13 +536,12 @@
     const dockItems = [
       { k: 'finder', r: true, go: 1 }, { k: 'compass', r: false, go: 2 },
       { k: 'cases', r: true, go: 4 }, { k: 'agent', r: true, go: 5 },
-      { k: 'practice', r: false, go: 6 }, { k: 'memes', r: true, memes: true },
+      { k: 'practice', r: false, go: 6 },
       { sep: true }, { k: 'folder', r: false, go: 7 }, { k: 'trash', r: false, go: 8 }
     ].map((i) => {
       if (i.sep) return '<div class="osx-dock-zebra"></div>';
       const s = H.OSX_ICONS[i.k];
-      const attr = i.memes ? 'data-action="open-memes" aria-label="Мемы (17)"' : `data-go="${i.go}" aria-label="Экран ${i.go}"`;
-      return `<button type="button" class="osx-dock-item" ${attr}>${s}<div class="osx-dock-refl">${s}</div>${i.r ? '<span class="osx-dock-led"></span>' : ''}</button>`;
+      return `<button type="button" class="osx-dock-item" data-go="${i.go}" aria-label="Экран ${i.go}">${s}<div class="osx-dock-refl">${s}</div>${i.r ? '<span class="osx-dock-led"></span>' : ''}</button>`;
     }).join('');
 
     return `
@@ -570,7 +553,6 @@
             <span style="display:inline-flex;">${H.MENU_EMBLEM_SVG}</span>
             <span class="osx-mb-app">QuickTime Player</span>
             <span>Файл</span><span>Правка</span><span>Вид</span>
-            <button type="button" style="font-weight:700;" data-action="open-memes">Мемы (17)</button>
           </div>
           <div class="osx-mb-right">
             <span style="display:inline-flex;">${H.WIFI_SVG}</span>
@@ -662,12 +644,11 @@
     const dockItems = [
       { k: 'finder', r: true, go: 1 }, { k: 'safari', r: false, go: 2 },
       { k: 'agent', r: true, go: 5 }, { k: 'notes', r: false, go: 6 },
-      { k: 'terminal', r: true, go: 7 }, { k: 'memes', r: true, memes: true },
+      { k: 'terminal', r: true, go: 7 },
       { sep: true }, { k: 'folder', r: false, go: 8 }, { k: 'trash', r: false, go: 8 }
     ].map((i) => {
       if (i.sep) return '<div class="yos-dock-sep"></div>';
-      const attr = i.memes ? 'data-action="open-memes" aria-label="Мемы (17)"' : `data-go="${i.go}" aria-label="Экран ${i.go}"`;
-      return `<button type="button" class="yos-dock-item" ${attr}>${H.YOSEMITE_ICONS[i.k]}${i.r ? '<span class="yos-dock-dot"></span>' : ''}</button>`;
+      return `<button type="button" class="yos-dock-item" data-go="${i.go}" aria-label="Экран ${i.go}">${H.YOSEMITE_ICONS[i.k]}${i.r ? '<span class="yos-dock-dot"></span>' : ''}</button>`;
     }).join('');
 
     let mainContent = '';
@@ -751,7 +732,6 @@
             <span style="display:inline-flex;">${H.MENU_EMBLEM_SVG}</span>
             <span class="osx-mb-app">Агент</span>
             <span>Баттл</span><span>Под капотом</span>
-            <button type="button" style="font-weight:700;" data-action="open-memes">Мемы (17)</button>
           </div>
           <div class="osx-mb-right">
             <span style="display:inline-flex;">${H.WIFI_SVG}</span>
@@ -799,12 +779,11 @@
     const dockItems = [
       { k: 'finder', r: true, go: 1 }, { k: 'agent', r: true, go: 5 },
       { k: 'cases', r: false, go: 4 }, { k: 'practice', r: true, go: 6 },
-      { k: 'prompts', r: false, go: 7 }, { k: 'memes', r: true, memes: true },
+      { k: 'prompts', r: false, go: 7 },
       { sep: true }, { k: 'folder', r: false, go: 8 }, { k: 'trash', r: false, go: 8 }
     ].map((i) => {
       if (i.sep) return '<div class="bs-dock-sep"></div>';
-      const attr = i.memes ? 'data-action="open-memes" aria-label="Мемы (17)"' : `data-go="${i.go}" aria-label="Экран ${i.go}"`;
-      return `<button type="button" class="bs-dock-item" ${attr}>${H.SQUIRCLE_ICONS[i.k]}${i.r ? '<span class="bs-dock-dot"></span>' : ''}</button>`;
+      return `<button type="button" class="bs-dock-item" data-go="${i.go}" aria-label="Экран ${i.go}">${H.SQUIRCLE_ICONS[i.k]}${i.r ? '<span class="bs-dock-dot"></span>' : ''}</button>`;
     }).join('');
 
     let tabBody = '';
@@ -895,7 +874,6 @@
             <span style="display:inline-flex;">${H.MENU_EMBLEM_SVG}</span>
             <span style="font-weight:700;">Практика</span>
             <span>Терминал</span><span>Навыки</span><span>GitHub</span>
-            <button type="button" style="font-weight:700;" data-action="open-memes">Мемы (17)</button>
           </div>
           <div class="osx-mb-right">
             <span style="display:inline-flex;">${H.WIFI_SVG}</span>
@@ -950,12 +928,11 @@
     const dockItems = [
       { k: 'finder', r: true, go: 1 }, { k: 'agent', r: true, go: 5 },
       { k: 'cases', r: false, go: 4 }, { k: 'practice', r: true, go: 6 },
-      { k: 'prompts', r: true, go: 7 }, { k: 'memes', r: true, memes: true },
+      { k: 'prompts', r: true, go: 7 },
       { sep: true }, { k: 'folder', r: false, go: 8 }, { k: 'trash', r: false, go: 8 }
     ].map((i) => {
       if (i.sep) return '<div class="bs-dock-sep"></div>';
-      const attr = i.memes ? 'data-action="open-memes" aria-label="Мемы (17)"' : `data-go="${i.go}" aria-label="Экран ${i.go}"`;
-      return `<button type="button" class="bs-dock-item" ${attr}>${H.SQUIRCLE_ICONS[i.k]}${i.r ? '<span class="bs-dock-dot"></span>' : ''}</button>`;
+      return `<button type="button" class="bs-dock-item" data-go="${i.go}" aria-label="Экран ${i.go}">${H.SQUIRCLE_ICONS[i.k]}${i.r ? '<span class="bs-dock-dot"></span>' : ''}</button>`;
     }).join('');
 
     const tiles = SPHERES.map((sp) => `
@@ -975,7 +952,6 @@
             <span style="display:inline-flex;">${H.MENU_EMBLEM_SVG}</span>
             <span style="font-weight:700;">7 сфер и челлендж</span>
             <span>Задачи 10–20 мин</span><span>Вайбкодинг</span>
-            <button type="button" style="font-weight:700;" data-action="open-memes">Мемы (17)</button>
           </div>
           <div class="osx-mb-right">
             <span style="display:inline-flex;">${H.WIFI_SVG}</span>
@@ -1010,9 +986,9 @@
 
                 <div class="s7-tiles">
                   ${tiles}
-                  <button type="button" class="s7-tile" style="background:#EEF6FF;border-color:#93C5FD;" data-action="open-memes">
-                    <span>17 шт.</span>
-                    <strong>Все мемы →</strong>
+                  <button type="button" class="s7-tile" style="background:#EEF6FF;border-color:#93C5FD;" data-modal="five-prompts">
+                    <span>Шпаргалка</span>
+                    <strong>5 промптов →</strong>
                   </button>
                 </div>
               </div>
@@ -1054,16 +1030,16 @@
 
   /* ========================================================================
      SCREEN 08 — ERA 7 · MACOS 26 TAHOE LIQUID GLASS (2026)
-     Airy Hero (03_v8a_1920.jpg) + Inspiring Memes (15/37/39) + 3 Steps + Gift
+     Inspiring Memes (15 + switcher 37/39/10 — NO 03_v8a_1920 repeat!) + 3 Steps + Gift
      STRICTLY OPAQUE CONTENT LAYER (backdrop-filter: none !important)
      ======================================================================== */
 
   function renderDesktopScreen8() {
     const lvl = state.level;
     const finalMemes = [
-      { idx: 11, label: 'Делай испуганно', src: 'assets/memes/15_if_scared_do_it_scared_clean.jpg' },
       { idx: 12, label: 'Ответственность', src: 'assets/memes/37_hire_human_criminal_liability.jpg' },
-      { idx: 13, label: 'Война с машинами', src: 'assets/memes/39_war_against_machines_air_fryer.jpg' }
+      { idx: 13, label: 'Война с машинами', src: 'assets/memes/39_war_against_machines_air_fryer.jpg' },
+      { idx: 15, label: 'Made with Claude', src: 'assets/memes/10_remove_made_with_claude.jpg' }
     ];
     const pickedMeme = finalMemes[state.tahoeMemePick] || finalMemes[0];
 
@@ -1073,12 +1049,12 @@
     const dockItems = [
       { k: 'finder', r: true, go: 1 }, { k: 'agent', r: true, go: 5 },
       { k: 'cases', r: false, go: 4 }, { k: 'practice', r: true, go: 6 },
-      { k: 'prompts', r: true, go: 7 }, { k: 'memes', r: true, memes: true },
+      { k: 'prompts', r: true, go: 7 },
       { k: 'calc', r: false, modal: 'calc-links' }, { sep: true },
       { k: 'folder', r: false, modal: 'gift' }, { k: 'trash', r: false, go: 8 }
     ].map((i) => {
       if (i.sep) return '<div class="tahoe-dock-sep"></div>';
-      const attr = i.memes ? 'data-action="open-memes" aria-label="Мемы (17)"' : (i.modal ? `data-modal="${i.modal}" aria-label="Открыть"` : `data-go="${i.go}" aria-label="Экран ${i.go}"`);
+      const attr = i.modal ? `data-modal="${i.modal}" aria-label="Открыть"` : `data-go="${i.go}" aria-label="Экран ${i.go}"`;
       return `<button type="button" class="tahoe-dock-item" ${attr}>${H.TAHOE_ICONS[i.k]}${i.r ? '<span class="tahoe-dock-dot"></span>' : ''}</button>`;
     }).join('');
 
@@ -1086,16 +1062,16 @@
     if (state.tahoeTab === 'gift') {
       tabBody = `
         <div class="t-v5-media">
-          <button type="button" class="tahoe-content-card t-photo-card meme-trigger" data-lb-src="assets/03_v8a_1920.jpg" data-lb-cap="Презентация собрана агентом (почти) · Материалы остаются у команды">
-            <div class="t-photo-wrap">
-              <img class="meme-img-cover" src="assets/03_v8a_1920.jpg" alt="Финальный живой кадр за ноутбуком">
+          <button type="button" class="tahoe-content-card t-photo-card meme-trigger" data-open-meme-idx="11">
+            <div class="t-photo-wrap" style="background:#00579E;">
+              <img class="meme-img-contain" src="assets/memes/15_if_scared_do_it_scared_clean.jpg" alt="Если страшно делать — делай испуганно">
               <span class="zoom-pill">На весь экран</span>
             </div>
-            <div style="font-size:13px;font-weight:700;color:#1D1D1F;">Презентация собрана агентом (почти) · Материалы остаются у команды</div>
+            <div style="font-size:13px;font-weight:700;color:#1D1D1F;">Если страшно — делай испуганно · Материалы остаются у команды</div>
           </button>
 
           <div class="tahoe-content-card t-photo-card">
-            <button type="button" class="t-photo-wrap meme-trigger" data-open-meme-idx="${pickedMeme.idx}">
+            <button type="button" class="t-photo-wrap meme-trigger" style="background:#FFFFFF;" data-open-meme-idx="${pickedMeme.idx}">
               <img class="meme-img-contain" src="${pickedMeme.src}" alt="${esc(pickedMeme.label)}">
               <span class="zoom-pill">На весь экран</span>
             </button>
@@ -1151,7 +1127,6 @@
             <button type="button" data-tahoe-tab="gift">Подарок</button>
             <button type="button" data-tahoe-tab="stuck">Если застрял</button>
             <button type="button" data-tahoe-tab="links">Ссылки</button>
-            <button type="button" style="font-weight:700;" data-action="open-memes">Мемы (17)</button>
           </div>
           <div class="osx-mb-right">
             <span style="display:inline-flex;">${H.WIFI_SVG}</span>
@@ -1188,7 +1163,7 @@
               <div style="font-size:10.5px;font-weight:700;color:#5A6270;padding:10px 9px 4px;">Инструменты эфира</div>
               <button type="button" class="sb-item" data-modal="calc-links">Калькулятор часов</button>
               <button type="button" class="sb-item" data-modal="host-cheat">Шпаргалка ведущего</button>
-              <button type="button" class="sb-item" data-action="open-memes">Галерея мемов (17)</button>
+              <button type="button" class="sb-item" data-modal="five-prompts">5 промптов навыков</button>
             </div>
             <div style="padding:9px 8px 2px;border-top:1px solid rgba(15,23,42,0.08);font-size:11px;color:#4B4F58;line-height:1.38;">
               Среда, 16.12 · 12:00 МСК<br>Только официальные ссылки
@@ -1221,166 +1196,318 @@
   }
 
   /* ========================================================================
-     SCREEN 09 — MOBILE iOS 26 SAFARI (<= 768px)
-     Live Photo + Embedded Clean Memes + Swipe Strip + "Все мемы (17)"
-     ZERO fake status bar, all tap zones >= 48px, opaque Content Layer
+     SCREEN 09 — MOBILE 8-SLIDE LINEAR PRESENTATION (<= 768px)
+     Every slide 1..8 has its own Apple Era style, unique media/meme & gag
+     ZERO meme gallery, ZERO smiley FAB, ZERO fake status bar, tap >= 48px
      ======================================================================== */
 
   function renderMobileBody(sc, lm) {
-    const swipeStrip = `
-      <div class="mob-meme-strip" aria-label="Лента мемов">
-        ${MEMES_17.slice(0, 6).map((m, idx) => `
-          <button type="button" class="mob-meme-chip" data-open-meme-idx="${idx}" aria-label="Открыть мем ${esc(m.title)}">
-            <img class="meme-img-contain" src="${m.src}" alt="${esc(m.title)}">
-          </button>`).join('')}
-      </div>`;
+    const lvl = state.level;
 
-    if (state.mobileTab === 'gift' || state.screen === 8) {
+    // SLIDE 1 — 1977 Apple II (CRT green + 03_v8a_1920.jpg ONLY HERE + meme 06 + C/B/A)
+    if (state.screen === 1) {
+      const abcBtns = ['C', 'B', 'A'].map((k) =>
+        `<button type="button" class="mob-abc-btn${lvl === k ? ' is-on' : ''}" data-level="${k}" aria-pressed="${lvl === k}">${LEVEL_META[k].short}</button>`
+      ).join('');
       return `
-        <div style="padding:2px 2px 0;">
-          <div style="font-size:12px;font-weight:700;color:#0058BD;">Среда, 16.12 · 12:00 МСК</div>
-          <h1 style="font-size:24px;font-weight:600;color:#1D1D1F;line-height:1.15;">Твой шаг сегодня и подарок</h1>
-        </div>
-
         <article class="tahoe-content-card ios-card">
-          <button type="button" class="mob-hero-img-btn" data-lb-src="assets/03_v8a_1920.jpg" data-lb-cap="Живой кадр воркшопа 16.12">
+          <span class="ios-card-tag">1977 · APPLE II CRT · СЛАЙД 1/8</span>
+          <h1 class="ios-card-t" style="font-size:21px;">] СВОЙ ИИ-АГЕНТ ДЛЯ РАБОТЫ</h1>
+          <p class="ios-card-p">16.12 · 12:00 МСК · 150 мин без кода. Личный ассистент на твоём ноутбуке.</p>
+          <button type="button" class="mob-hero-img-btn" data-lb-src="assets/03_v8a_1920.jpg" data-lb-cap="Живой кадр воркшопа: личный ИИ-агент на ноутбуке">
             <img class="meme-img-cover" src="assets/03_v8a_1920.jpg" alt="Живой кадр за ноутбуком">
-            <span class="zoom-pill">На весь экран</span>
+            <span class="zoom-pill">Увеличить</span>
           </button>
-          <span class="ios-card-tag">${lm.stepTag}</span>
-          <h2 class="ios-card-t">${lm.stepTitle}</h2>
-          <p class="ios-card-p">${lm.stepDesc}</p>
-          <button type="button" class="ios-primary-btn" data-modal="gift">Забрать подарок: навык Сарычевой →</button>
+          <div class="mob-abc" role="group" aria-label="Выбор уровня">${abcBtns}</div>
+          <div class="a2-reply" style="font-size:12px;">${lm.a2Reply}</div>
         </article>
 
         <article class="tahoe-content-card ios-card">
-          <span class="ios-card-tag">ЕСЛИ СТРАШНО — ДЕЛАЙ ИСПУГАННО</span>
-          <button type="button" class="mob-hero-img-btn" style="height:156px;" data-open-meme-idx="11">
-            <img class="meme-img-contain" src="assets/memes/15_if_scared_do_it_scared_clean.jpg" alt="Если страшно делать — делай испуганно">
+          <span class="ios-card-tag">РЕАЛЬНОСТЬ 2026</span>
+          <button type="button" class="mob-hero-img-btn mob-compact-frame" style="background:#FFFFFF;" data-open-meme-idx="0">
+            <img class="meme-img-contain" src="assets/memes/06_talking_to_computer_before_now.jpg" alt="Мем: Я раньше / Я сейчас разговариваю с компьютером">
           </button>
-          ${swipeStrip}
-          <button type="button" class="ios-secondary-btn" data-action="open-memes">Все мемы вебинара (17)</button>
-          <button type="button" class="ios-secondary-btn" data-modal="blockers">Если застрял · Топ-15 сбоев</button>
+          <button type="button" class="ios-secondary-btn" data-modal="prep-5min">[+] Подготовка за 5 минут</button>
         </article>`;
     }
 
-    if (state.mobileTab === 'practice') {
-      const cmd = 'mkdir -p ~/my-agent && cd ~/my-agent && ./setup/check.sh';
+    // SLIDE 2 — 1984 Macintosh System 1 (1-bit B&W + 3UP contain + Newspaper full + meme 31 + Calc)
+    if (state.screen === 2) {
+      let price = 80000;
+      let hours = 6;
+      if (state.calcUrgent) price = Math.round(price * 3);
+      if (state.calcNoCall) hours = Math.max(1, hours - 3);
+      if (state.calcAgent) hours = Math.max(1, hours - 2);
       return `
-        <div style="padding:2px 2px 0;">
-          <div style="font-size:12px;font-weight:700;color:#0058BD;">Эпоха 6/7 · Sequoia · Блоки 6–9</div>
-          <h1 style="font-size:23px;font-weight:600;color:#1D1D1F;line-height:1.18;">Практика без страха</h1>
-        </div>
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">1984 · SYSTEM 1 · СЛАЙД 2/8</span>
+          <h1 class="ios-card-t" style="font-size:20px;">Сайты, сметы и газеты — диалогом</h1>
+          <div class="mob-2col-imgs">
+            <button type="button" class="mob-hero-img-btn" style="background:#FFFFFF;" data-lb-src="assets/3up_site_0.jpeg" data-lb-cap="Кейс 02: сайт студии 3up.works">
+              <img class="meme-img-contain s1-card-img" src="assets/3up_site_0.jpeg" alt="Сайт студии 3up.works — логотип и текст целиком">
+            </button>
+            <button type="button" class="mob-hero-img-btn" style="background:#FFFFFF;" data-lb-src="assets/danya_p27_newspaper.jpg" data-lb-cap="Кейс 03: газета HTML/PDF из одного сообщения">
+              <img class="meme-img-contain s1-card-img" src="assets/danya_p27_newspaper.jpg" alt="Газета из одного сообщения полностью">
+            </button>
+          </div>
+          <p class="ios-card-p"><strong>Кейсы 02–03:</strong> <a href="https://3up.works" target="_blank" rel="noopener noreferrer">3up.works</a> и многоколонная газета HTML/PDF из одного запроса.</p>
+          <button type="button" class="mob-hero-img-btn mob-compact-frame" style="background:#FFFFFF;" data-open-meme-idx="1">
+            <img class="meme-img-contain" src="assets/memes/31_replace_crypto_with_ai_decks.jpg" alt="Мем: замени крипто на ИИ">
+          </button>
+        </article>
 
         <article class="tahoe-content-card ios-card">
-          <button type="button" class="mob-hero-img-btn" style="height:210px;" data-open-meme-idx="8">
-            <img class="meme-img-contain" src="assets/memes/12_chicken_console_run_claude.jpg" alt="А пофиг, всё равно запущу клод">
-          </button>
-          <span class="ios-card-tag">БЛОК 6 · ЧИСТАЯ ОБОЛОЧКА</span>
-          <h2 class="ios-card-t">Старт в терминале + свой навык</h2>
-          <p class="ios-card-p">Чистая оболочка insight-agent-starter (ZIP без git). Проверенные каталоги: anthropics/skills, agentskills.io, skills.sh, openai/plugins.</p>
-          <button type="button" class="ios-primary-btn" data-copy-fun="${esc(cmd)}">Скопировать команду старта</button>
-          <button type="button" class="ios-secondary-btn" data-modal="mob-spheres">7 сфер задач (10–20 мин)</button>
-          <button type="button" class="ios-secondary-btn" data-action="open-memes">Все мемы вебинара (17)</button>
+          <span class="ios-card-tag">КЕЙС 01 · КАЛЬКУЛЯТОР СМЕТ 1984</span>
+          <div class="s1-calc-lcd" id="mob-calc-lcd">${price.toLocaleString('ru-RU')} ₽ · ${hours} ч</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <button type="button" class="s1-chk${state.calcUrgent ? ' is-on' : ''}" data-action="calc-urgent">${state.calcUrgent ? '[x]' : '[ ]'} Нужно вчера (+200%)</button>
+            <button type="button" class="s1-chk${state.calcNoCall ? ' is-on' : ''}" data-action="calc-nocall">${state.calcNoCall ? '[x]' : '[ ]'} Без созвона со всеми (−3 ч)</button>
+            <button type="button" class="s1-chk${state.calcAgent ? ' is-on' : ''}" data-action="calc-agent">${state.calcAgent ? '[x]' : '[ ]'} Собрал агент за вечер</button>
+          </div>
         </article>`;
     }
 
-    // Default tab 'eras'
-    const nextScreen = Math.min(8, state.screen + 1);
+    // SLIDE 3 — 1997 Mac OS 8/9 Platinum (Grey beveled + memes 22 & 17 + Summary button)
+    if (state.screen === 3) {
+      return `
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">1997 · MAC OS PLATINUM · СЛАЙД 3/8</span>
+          <h1 class="ios-card-t" style="font-size:20px;">Сводки 10:00 / 19:30 и личное</h1>
+          <div class="pt-out-box" id="mob-pt-summary" style="font-size:13px;">
+            ${state.ptSummaryRun ? `
+              <div><strong>10:01 · Готовая сводка (0.4 с):</strong></div>
+              <div>✓ 2 прайса обновлены в <code>vendors_2026</code>.</div>
+              <div>✓ Проект «Альфа» разложен по папкам.</div>
+              <div>✓ 19:30: 3 диалога без ответа, черновики ждут «ок».</div>
+              <div class="pt-nerves">Сэкономлено 47 минут и ${state.ptNervesSaved} нервн. кл.</div>
+            ` : `
+              <div>Агент обходит прайсы и чаты сам: приносит короткую сводку утром и вечером, а черновики ждут вашего «ок».</div>
+              <div>• Утро 10:00 · Вечер 19:30 · Notion и английский ПН/ЧТ 18:00</div>
+            `}
+          </div>
+          <button type="button" class="ios-primary-btn" data-action="pt-run-summary">Собрать сводку вместо меня</button>
+        </article>
+
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">РАБОЧИЕ РЕАЛИИ 1997</span>
+          <div class="mob-2col-imgs">
+            <button type="button" class="mob-hero-img-btn" style="background:#FFFFFF;" data-open-meme-idx="2">
+              <img class="meme-img-contain" src="assets/memes/22_rule_the_world_no_oleg_layout.jpg" alt="Мем: Миром? Нет, Олег. Макет">
+            </button>
+            <button type="button" class="mob-hero-img-btn" style="background:#FFFFFF;" data-open-meme-idx="3">
+              <img class="meme-img-contain" src="assets/memes/17_ancestors_lazy_to_write_prompt_clean.jpg" alt="Мем: предки смотрят как мне лень писать промпт">
+            </button>
+          </div>
+        </article>`;
+    }
+
+    // SLIDE 4 — 2009 Mac OS X Snow Leopard (4 real MP4 video player + meme 34)
     if (state.screen === 4) {
       const vc = VIDEO_CASES[state.videoIdx];
       return `
-        <div style="padding:2px 2px 0;">
-          <div style="font-size:12px;font-weight:700;color:#0058BD;">Эпоха 4/7 · Snow Leopard 2009</div>
-          <h1 style="font-size:23px;font-weight:600;color:#1D1D1F;line-height:1.18;">4 видеокейса продакшена</h1>
-        </div>
         <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">2009 · SNOW LEOPARD · СЛАЙД 4/8</span>
+          <h1 class="ios-card-t" style="font-size:20px;">4 живых видеокейса продакшена</h1>
           <div class="mob-video-box"><video controls playsinline preload="metadata" poster="${vc.poster}" src="${vc.video}"></video></div>
-          <h2 class="ios-card-t">${vc.title}</h2>
-          <p class="ios-card-p">0 секунд ручного рендера в три часа ночи · ${vc.desc}</p>
+          <div style="font-size:14.5px;font-weight:700;color:#16181C;">${vc.title}</div>
+          <p class="ios-card-p">${vc.desc}</p>
           <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-            ${VIDEO_CASES.map((v, i) => `<button type="button" class="ios-secondary-btn" style="${i === state.videoIdx ? 'background:#005AC2;color:#FFF;' : ''}" data-video-idx="${i}">${v.nav.slice(0, 12)}</button>`).join('')}
+            ${VIDEO_CASES.map((v, i) => {
+              const shortLbl = ['07 · 3D + SFX', '04 · 2D Python', '05 · Повтор 2D', '06 · Кинетика'][i] || v.nav;
+              return `<button type="button" class="ios-secondary-btn" style="${i === state.videoIdx ? 'background:#245392;color:#FFFFFF;' : ''}" data-video-idx="${i}">${shortLbl}</button>`;
+            }).join('')}
           </div>
-          <button type="button" class="ios-primary-btn" data-go="5">Дальше: 2014 Yosemite →</button>
+        </article>
+
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">ЗА КУЛИСАМИ ПЕРВОГО РЕНДЕРА</span>
+          <button type="button" class="mob-hero-img-btn mob-compact-frame" style="background:#FFFFFF;" data-open-meme-idx="4">
+            <img class="meme-img-contain" src="assets/memes/34_works_but_makes_sad_noises.jpg" alt="Works, but makes Sad Noises">
+          </button>
         </article>`;
     }
 
-    return `
-      <div style="padding:2px 2px 0;">
-        <div style="font-size:12px;font-weight:700;color:#0058BD;">Среда, 16.12 · 12:00 МСК · 150 мин</div>
-        <h1 style="font-size:24px;font-weight:600;color:#1D1D1F;line-height:1.15;">Свой ИИ-агент для работы</h1>
-      </div>
+    // SLIDE 5 — 2014 OS X Yosemite (Battle Chat vs Agent + memes 01 & 02)
+    if (state.screen === 5) {
+      const isChat = state.yosSimMode === 'chat';
+      return `
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">2014 · OS X YOSEMITE · СЛАЙД 5/8</span>
+          <h1 class="ios-card-t" style="font-size:20px;">Баттл: Веб-чат vs Свой агент</h1>
+          <div class="yos-seg" role="group" aria-label="Выбор участника баттла">
+            <button type="button" class="yos-seg-btn${isChat ? ' is-on' : ''}" data-yos-sim="chat">Веб-чат</button>
+            <button type="button" class="yos-seg-btn${!isChat ? ' is-on' : ''}" data-yos-sim="agent">Свой агент</button>
+          </div>
+          <div class="yos-chat-feed" id="mob-yos-feed">
+            <div class="yos-bub is-user">«Разбери 5 PDF от клиента, обнови смету и подготовь черновик письма»</div>
+            ${isChat ? `
+              <div class="yos-bub is-bad"><strong>Веб-чат:</strong> «Напомните контекст, прикрепите 5 PDF руками и потом скопируйте ответ обратно в таблицу».</div>
+            ` : `
+              <div class="yos-bub is-good">✓ Прочитал <code>AGENTS.md</code> и 5 PDF с диска, обновил смету за 20 с и ждёт вашего «ок» перед отправкой.</div>
+            `}
+          </div>
+          <p class="ios-card-p"><strong>5 границ человека:</strong> идея, вкус, правила, «ок», NDA.</p>
+        </article>
 
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">ПОЧЕМУ НУЖНА ПАМЯТЬ НА ДИСКЕ</span>
+          <div class="mob-2col-imgs">
+            <button type="button" class="mob-hero-img-btn" style="background:#FFFFFF;" data-open-meme-idx="6">
+              <img class="meme-img-contain" src="assets/memes/01_ai_agent_quit_chrome_clean.jpg" alt="Агент отрубил себе Chrome">
+            </button>
+            <button type="button" class="mob-hero-img-btn" style="background:#FFFFFF;" data-open-meme-idx="7">
+              <img class="meme-img-contain" src="assets/memes/02_context_management_book_clean.jpg" alt="Как управлять контекстом">
+            </button>
+          </div>
+        </article>`;
+    }
+
+    // SLIDE 6 — 2024 macOS Sequoia · Practice (Chicken #111 dark bg + Mini Terminal + Copy Cmd + Tabs)
+    if (state.screen === 6) {
+      const cmd = 'mkdir -p ~/my-agent && cd ~/my-agent && ./setup/check.sh';
+      let tabContent = '';
+      if (state.seq6Tab === 'start') {
+        tabContent = `
+          <button type="button" class="mob-hero-img-btn mob-dark-frame mob-tall-frame" data-open-meme-idx="8">
+            <img class="meme-img-contain" src="assets/memes/12_chicken_console_run_claude.jpg" alt="Петух за пультом: а пофиг, всё равно запущу клод">
+          </button>
+          <button type="button" class="mob-hero-img-btn mob-dark-frame mob-compact-frame" data-open-meme-idx="9">
+            <img class="meme-img-contain" src="assets/memes/13_claude_code_mini_terminal.jpg" alt="Welcome to Claude Code">
+          </button>
+          <div class="mob-cmd-box">${esc(cmd)}</div>
+          <button type="button" class="ios-primary-btn" data-copy-fun="${esc(cmd)}">Скопировать команду старта</button>`;
+      } else if (state.seq6Tab === 'find') {
+        tabContent = `
+          <p class="ios-card-p"><strong>Проверенные каталоги (2026):</strong> <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">anthropics/skills</a>, <a href="https://agentskills.io/home" target="_blank" rel="noopener noreferrer">agentskills.io</a>, <a href="https://www.skills.sh/" target="_blank" rel="noopener noreferrer">skills.sh</a> (Gen + Socket + Snyk), <a href="https://github.com/openai/plugins" target="_blank" rel="noopener noreferrer">openai/plugins</a>.</p>
+          <p class="ios-card-p"><strong>60-сек светофор:</strong> угрозы бывают и в тексте <code>SKILL.md</code>; первый прогон — на черновой папке.</p>
+          <button type="button" class="ios-primary-btn" data-modal="five-prompts">Открыть 5 промптов навыков →</button>`;
+      } else {
+        tabContent = `
+          <p class="ios-card-p"><strong>GitHub без git:</strong> нажмите <em>Use this template → Private</em>, загружайте через <em>Upload files</em> (до 100 файлов / 25 МБ). Включите скрытые файлы (<code>Cmd+Shift+.</code>) и 2FA.</p>
+          <p class="ios-card-p">Если ключ утёк в приватный репо — перевыпустите ключ и пересоздайте репо целиком.</p>
+          <button type="button" class="ios-secondary-btn" data-copy-fun="${esc(cmd)}">Скопировать команду проверки</button>`;
+      }
+
+      return `
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">2024 · SEQUOIA · ПРАКТИКА · СЛАЙД 6/8</span>
+          <h1 class="ios-card-t" style="font-size:20px;">Практика без страха терминала</h1>
+          <div class="mob-era-tabs" role="tablist">
+            <button type="button" class="mob-era-tab${state.seq6Tab === 'start' ? ' is-active' : ''}" data-seq6-tab="start">1. Старт</button>
+            <button type="button" class="mob-era-tab${state.seq6Tab === 'find' ? ' is-active' : ''}" data-seq6-tab="find">2. Навыки</button>
+            <button type="button" class="mob-era-tab${state.seq6Tab === 'github' ? ' is-active' : ''}" data-seq6-tab="github">3. GitHub</button>
+          </div>
+          ${tabContent}
+        </article>`;
+    }
+
+    // SLIDE 7 — 2024 macOS Sequoia · 7 Spheres & Challenge (01_cover_calm_director + 7 tiles + Beckham + Red Button)
+    if (state.screen === 7) {
+      const currentIdea = state.vibeIdeaIdx >= 0 ? VIBE_IDEAS[state.vibeIdeaIdx] : null;
+      return `
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">2024 · SEQUOIA · 7 СФЕР · СЛАЙД 7/8</span>
+          <h1 class="ios-card-t" style="font-size:20px;">7 сфер задач и челлендж 15 мин</h1>
+          <button type="button" class="mob-hero-img-btn mob-compact-frame" data-lb-src="assets/01_cover_calm_director.png" data-lb-cap="Режиссёр и мини-агенты: 7 сфер задач на 10–20 минут">
+            <img class="meme-img-cover" src="assets/01_cover_calm_director.png" alt="Режиссёр управляет мини-агентами за столом">
+          </button>
+          <div class="mob-spheres-grid">
+            ${SPHERES.map((sp) => `
+              <button type="button" class="mob-sphere-tile" data-modal="sphere:${sp.id}">
+                <span>${sp.time}</span>
+                <strong>${sp.num.split(' · ')[1]}</strong>
+              </button>`).join('')}
+            <button type="button" class="mob-sphere-tile" style="background:#EAF3FF;border-color:#93C5FD;" data-modal="five-prompts">
+              <span>Шпаргалка</span>
+              <strong>5 промптов →</strong>
+            </button>
+          </div>
+        </article>
+
+        <article class="tahoe-content-card ios-card">
+          <span class="ios-card-tag">БЛОК 9 · ВАЙБКОДИНГ-ЧЕЛЛЕНДЖ</span>
+          <button type="button" class="mob-hero-img-btn mob-compact-frame" style="background:#FFFFFF;" data-open-meme-idx="10">
+            <img class="meme-img-contain" src="assets/memes/32_ai_app_2_hours_dont_click_button.jpg" alt="Бекхэм: Не нажимай эту кнопку">
+          </button>
+          ${currentIdea ? `
+            <div class="s7-idea-box" id="vibe-idea-box">
+              <div><strong>Ну вот, нажал(а) — и ничего не сломалось!</strong> Идея на 15 мин: <strong>${currentIdea.name}</strong></div>
+              <button type="button" class="ios-primary-btn" data-copy-fun="${esc(currentIdea.prompt)}">Скопировать промпт идеи</button>
+              <button type="button" class="ios-secondary-btn" data-action="red-button">Ещё идею ↻</button>
+            </div>
+          ` : `
+            <button type="button" class="red-gag-btn" id="red-gag-btn" style="min-height:50px;" data-action="red-button">Не нажимай эту кнопку</button>
+          `}
+        </article>`;
+    }
+
+    // SLIDE 8 — 2026 Tahoe Liquid Glass · Final & Gift (NO 03_v8a_1920! Meme 15 + 37/39 switcher + 3 steps + Gift)
+    const mobFinalMemes = [
+      { idx: 11, label: 'Делай испуганно', src: 'assets/memes/15_if_scared_do_it_scared_clean.jpg', bg: '#00579E' },
+      { idx: 12, label: 'Ответственность', src: 'assets/memes/37_hire_human_criminal_liability.jpg', bg: '#FFFFFF' },
+      { idx: 13, label: 'Война с машинами', src: 'assets/memes/39_war_against_machines_air_fryer.jpg', bg: '#FFFFFF' }
+    ];
+    const picked = mobFinalMemes[state.tahoeMemePick] || mobFinalMemes[0];
+    return `
       <article class="tahoe-content-card ios-card">
-        <button type="button" class="mob-hero-img-btn" data-lb-src="assets/03_v8a_1920.jpg" data-lb-cap="Живой кадр: личный ИИ-агент на твоём ноутбуке">
-          <img class="meme-img-cover" src="assets/03_v8a_1920.jpg" alt="Живой кадр за ноутбуком">
-          <span class="zoom-pill">На весь экран</span>
+        <span class="ios-card-tag">2026 · TAHOE LIQUID GLASS · ФИНАЛ 8/8</span>
+        <h1 class="ios-card-t" style="font-size:21px;">Твой шаг сегодня и подарок</h1>
+        <button type="button" class="mob-hero-img-btn" style="background:${picked.bg};" data-open-meme-idx="${picked.idx}">
+          <img class="meme-img-contain" src="${picked.src}" alt="${esc(picked.label)}">
         </button>
-        <span class="ios-card-tag">${sc.year} · ${sc.eraName}</span>
-        <h2 class="ios-card-t">${sc.title}</h2>
-        <p class="ios-card-p">${lm.a2}</p>
-        <button type="button" class="ios-primary-btn" data-go="${nextScreen}">Дальше по 7 эпохам →</button>
+        <div class="mob-meme-pills">
+          ${mobFinalMemes.map((fm, idx) => `<button type="button" class="mob-meme-pill${idx === state.tahoeMemePick ? ' is-on' : ''}" data-tahoe-meme="${idx}">${fm.label}</button>`).join('')}
+        </div>
       </article>
 
       <article class="tahoe-content-card ios-card">
-        <span class="ios-card-tag">ГАЛЕРЕЯ МЕМОВ (СВАЙП)</span>
-        ${swipeStrip}
-        <button type="button" class="ios-secondary-btn" data-action="open-memes">Все мемы вебинара (17)</button>
+        <span class="ios-card-tag">3 ШАГА НА СЕГОДНЯ (ПОД ТВОЙ УРОВЕНЬ)</span>
+        <div class="mob-steps-list">
+          <div class="mob-step-item${lvl === 'C' ? ' is-sel-lvl' : ''}"><strong>C · Новичок (5 мин)</strong>Поставь insight-agent-starter, заполни 3 строки в AGENTS.md и пройди 1 сферу.</div>
+          <div class="mob-step-item${lvl === 'B' ? ' is-sel-lvl' : ''}"><strong>B · Веб-чат (15 мин)</strong>Переведи 1 ручной цикл (PDF / письма) в ~/my-agent и сохрани правило.</div>
+          <div class="mob-step-item${lvl === 'A' ? ' is-sel-lvl' : ''}"><strong>A · Агент (20 мин)</strong>Подключи открытый MCP и поставь задачу по расписанию с контролем «ок».</div>
+        </div>
+        <button type="button" class="ios-primary-btn" data-modal="gift">Забрать подарок: навык Сарычевой →</button>
+        <button type="button" class="ios-secondary-btn" data-modal="blockers">Если застрял · Топ-15 сбоев</button>
       </article>`;
   }
 
   function renderMobile() {
     const sc = SCREENS[state.screen - 1];
     const lm = LEVEL_META[state.level];
-    const activeEra = state.mobileTab === 'gift' ? 7 : (state.mobileTab === 'practice' ? 6 : sc.era);
-    const activeBlock = state.mobileTab === 'gift' ? 11 : (state.mobileTab === 'practice' ? 6 : sc.blockNum);
 
     let segs = '';
-    for (let i = 1; i <= 7; i++) {
-      segs += `<span class="mob-j7-seg${i < activeEra ? ' is-done' : (i === activeEra ? ' is-now' : '')}"></span>`;
+    for (let i = 1; i <= 8; i++) {
+      segs += `<span class="mob-j7-seg${i < state.screen ? ' is-done' : (i === state.screen ? ' is-now' : '')}"></span>`;
     }
-    const abcBtns = ['C', 'B', 'A'].map((k) =>
-      `<button type="button" class="mob-abc-btn${state.level === k ? ' is-on' : ''}" data-level="${k}" aria-pressed="${state.level === k}">${LEVEL_META[k].short}</button>`
-    ).join('');
-    const backTarget = state.screen > 1 ? state.screen - 1 : 8;
+
+    const prevDisabled = state.screen <= 1;
+    const isLast = state.screen >= 8;
 
     return `
-      <div class="era-tahoe is-mobile" data-era="${activeEra}">
-        <div class="ios-shell">
+      <div class="era-tahoe is-mobile" data-era="${sc.era}">
+        <div class="ios-shell mob-s${state.screen}">
           <header class="ios-top-nav">
-            <button type="button" class="lg-surface ios-glass-btn ios-glass-circle" data-go="${backTarget}" aria-label="Предыдущий экран">
-              <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4 L6 9 L11 14"/></svg>
-            </button>
-            <button type="button" class="lg-surface ios-glass-btn" data-modal="compare-eras">OS&nbsp;26 · 16.12</button>
+            <button type="button" class="lg-surface ios-glass-btn" data-modal="compare-eras">${sc.year} · Слайд ${state.screen}/8</button>
+            <button type="button" class="lg-surface ios-glass-btn" data-modal="calc-links">Ссылки</button>
           </header>
 
           <main class="ios-scroll-content">
             <div class="mob-top-meta">
-              <div class="mob-j7-top"><span>7 эпох · 1977 → 2026</span><span style="color:#005AC2;">Блок ${activeBlock} из 11</span></div>
+              <div class="mob-j7-top"><span>${sc.eraName}</span><span>Слайд ${state.screen} из 8</span></div>
               <div class="mob-j7-segs" aria-hidden="true">${segs}</div>
             </div>
-            <div class="mob-abc" role="group" aria-label="Выбор уровня">${abcBtns}</div>
             ${renderMobileBody(sc, lm)}
           </main>
 
-          <nav class="ios-bottom-dock" aria-label="Навигация">
+          <nav class="ios-bottom-dock" aria-label="Навигация по слайдам">
             <div class="lg-surface ios-tab-capsule">
-              <button type="button" class="ios-tab-item${state.mobileTab === 'eras' ? ' is-active' : ''}" data-mob-tab="eras">
-                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5 L10 3.5 L17 9.5"/><path d="M5 8.5 V16.5 H15 V8.5"/></svg>
-                <span>7 эпох</span>
-              </button>
-              <button type="button" class="ios-tab-item${state.mobileTab === 'practice' ? ' is-active' : ''}" data-mob-tab="practice">
-                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M7 10.2 L9.2 12.4 L13.4 7.8"/></svg>
-                <span>Практика</span>
-              </button>
-              <button type="button" class="ios-tab-item${state.mobileTab === 'gift' ? ' is-active' : ''}" data-mob-tab="gift">
-                <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M6.5 8 L9 10.2 L6.5 12.4"/><line x1="10.5" y1="12.4" x2="13.5" y2="12.4"/></svg>
-                <span>Подарок</span>
-              </button>
+              <button type="button" class="mob-nav-btn is-prev" ${prevDisabled ? 'disabled' : `data-go="${state.screen - 1}"`}>← Назад</button>
+              <button type="button" class="mob-nav-btn is-mid" data-modal="compare-eras">${state.screen} / 8</button>
+              ${isLast
+                ? '<button type="button" class="mob-nav-btn is-next" data-modal="gift">Подарок →</button>'
+                : `<button type="button" class="mob-nav-btn is-next" data-go="${state.screen + 1}">Дальше →</button>`}
             </div>
-            <button type="button" class="lg-surface ios-search-fab" data-action="open-memes" aria-label="Открыть галерею мемов (17)">
-              <svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><circle cx="8.2" cy="9" r="1" fill="currentColor"/><circle cx="13.8" cy="9" r="1" fill="currentColor"/><path d="M7.5 13.5 Q11 16.5 14.5 13.5"/></svg>
-            </button>
           </nav>
         </div>
       </div>`;
@@ -1445,7 +1572,6 @@
     const prev = state.screen;
     state.screen = target;
     state.videoPlaying = false;
-    if (state.isMobile) state.mobileTab = SCREENS[target - 1].mobTab;
     if (!opts.skipHash) {
       const nextHash = `#/s/${target}`;
       if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
@@ -1644,14 +1770,15 @@
 
   document.addEventListener('click', (e) => {
     const t = e.target.closest(
-      '[data-go], [data-level], [data-video-idx], [data-action], [data-modal], [data-copy], [data-copy-fun], [data-mob-tab], [data-jump-close], [data-pt-tab], [data-yos-tab], [data-yos-sim], [data-seq6-tab], [data-tahoe-tab], [data-tahoe-meme], [data-open-meme-idx], [data-lb-src], [data-lb-step], [data-lb-close]'
+      '[data-go], [data-level], [data-video-idx], [data-action], [data-modal], [data-copy], [data-copy-fun], [data-jump-close], [data-pt-tab], [data-yos-tab], [data-yos-sim], [data-seq6-tab], [data-tahoe-tab], [data-tahoe-meme], [data-open-meme-idx], [data-lb-src], [data-lb-step], [data-lb-close]'
     );
     if (!t) return;
 
     if (t.hasAttribute('data-lb-close')) { closeLightbox(); return; }
     if (t.hasAttribute('data-lb-step')) { stepLightbox(Number(t.getAttribute('data-lb-step'))); return; }
     if (t.hasAttribute('data-open-meme-idx')) {
-      openLightbox(MEMES_17, Number(t.getAttribute('data-open-meme-idx')));
+      const m = MEMES_17[Number(t.getAttribute('data-open-meme-idx'))];
+      if (m) openLightbox([m], 0);
       return;
     }
     if (t.hasAttribute('data-lb-src')) {
@@ -1668,22 +1795,12 @@
     if (t.hasAttribute('data-seq6-tab')) { state.seq6Tab = t.getAttribute('data-seq6-tab'); mountView(null); return; }
     if (t.hasAttribute('data-tahoe-tab')) { state.tahoeTab = t.getAttribute('data-tahoe-tab'); mountView(null); return; }
     if (t.hasAttribute('data-tahoe-meme')) { state.tahoeMemePick = Number(t.getAttribute('data-tahoe-meme')); mountView(null); return; }
-    if (t.hasAttribute('data-mob-tab')) {
-      const tab = t.getAttribute('data-mob-tab');
-      state.mobileTab = tab;
-      if (tab === 'gift') state.screen = 8;
-      else if (tab === 'practice' && state.screen < 6) state.screen = 6;
-      else if (tab === 'eras' && state.screen === 8) state.screen = 1;
-      mountView(null);
-      return;
-    }
     if (t.hasAttribute('data-copy-fun')) { copyText(t.getAttribute('data-copy-fun'), 'Скопировано! Терминал не кусается'); return; }
     if (t.hasAttribute('data-copy')) { copyText(t.getAttribute('data-copy')); return; }
     if (t.hasAttribute('data-modal')) { handleModalTrigger(t.getAttribute('data-modal')); return; }
 
     const act = t.getAttribute('data-action');
-    if (act === 'open-memes') openMemeGallery();
-    else if (act === 'play-video') { state.videoPlaying = true; mountView(null); }
+    if (act === 'play-video') { state.videoPlaying = true; mountView(null); }
     else if (act === 'toggle-backstage') { state.showBackstage = !state.showBackstage; mountView(null); }
     else if (act === 'calc-urgent') { state.calcUrgent = !state.calcUrgent; mountView(null); }
     else if (act === 'calc-nocall') { state.calcNoCall = !state.calcNoCall; mountView(null); }
@@ -1751,7 +1868,6 @@
       const nowMobile = window.innerWidth <= 768;
       if (nowMobile !== state.isMobile) {
         state.isMobile = nowMobile;
-        if (nowMobile) state.mobileTab = SCREENS[state.screen - 1].mobTab;
         mountView(null);
       } else {
         paintWallpapers(stageEl);
@@ -1762,9 +1878,6 @@
   const initialHash = parseHash();
   if (initialHash) {
     state.screen = initialHash;
-    if (state.isMobile) state.mobileTab = SCREENS[initialHash - 1].mobTab;
-  } else if (state.isMobile) {
-    state.mobileTab = 'eras';
   }
   mountView(null);
 })();

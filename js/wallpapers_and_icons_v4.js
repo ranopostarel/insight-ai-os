@@ -167,7 +167,6 @@
     agent: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 9 C16 9 6 18.5 6 30.5 C6 37 9.5 43 15 46.8 L11 56 L22.5 51.2 C25.5 52 28.7 52.4 32 52.4 C48 52.4 58 42.5 58 30.5 C58 18.5 48 9 32 9 Z" fill="#3696F2" stroke="#124088" stroke-width="1.3"/><circle cx="23" cy="31" r="3.4" fill="#FFF"/><circle cx="32" cy="31" r="3.4" fill="#FFF"/><circle cx="41" cy="31" r="3.4" fill="#FFF"/></svg>`,
     practice: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-6 32 32)"><rect x="10" y="11" width="44" height="44" rx="4" fill="#FFF" stroke="#7A8290"/><path d="M10 15 Q10 11 14 11 H50 Q54 11 54 15 V24 H10 Z" fill="#D93B32"/><text x="32" y="20.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF">ДЕК</text><text x="32" y="45" text-anchor="middle" font-size="22" font-weight="700" fill="#222">16</text></g></svg>`,
     folder: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 16 Q6 12 10 12 H24 L31 18 H54 Q58 18 58 22 V48 Q58 52 54 52 H10 Q6 52 6 48 Z" fill="#7AB4EA" stroke="#467BB2"/><rect x="6" y="21" width="52" height="31" rx="3" fill="#98CCF8" stroke="#467BB2"/></svg>`,
-    memes: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="10" width="50" height="44" rx="5" fill="#FFF" stroke="#5A6472" stroke-width="1.4"/><rect x="11" y="14" width="42" height="30" rx="2" fill="#FFD166"/><circle cx="24" cy="26" r="3" fill="#1D222B"/><circle cx="40" cy="26" r="3" fill="#1D222B"/><path d="M22 34 Q32 42 42 34" fill="none" stroke="#1D222B" stroke-width="2.6" stroke-linecap="round"/></svg>`,
     trash: `<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="14,16 50,16 45,56 19,56" fill="#CBD2DC" stroke="#4A515C" stroke-width="1.3"/><ellipse cx="32" cy="16" rx="18" ry="4.5" fill="#E4E9F0" stroke="#5A626E"/></svg>`
   };
 
@@ -178,7 +177,6 @@
     notes: `<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-7 32 32)"><rect x="12" y="10" width="40" height="44" rx="4" fill="#FFF" stroke="#D2D6DC"/><path d="M12 14 Q12 10 16 10 H48 Q52 10 52 14 V21 H12 Z" fill="#F6C343"/></g></svg>`,
     terminal: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="40" rx="5" fill="#23272F" stroke="#B6BCC6" stroke-width="2"/><path d="M18 26 L25 32 L18 38" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/><line x1="28" y1="38" x2="39" y2="38" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/></svg>`,
     folder: `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 18 Q8 14 12 14 H26 L30 18 H52 Q56 18 56 22 V48 Q56 52 52 52 H12 Q8 52 8 48 Z" fill="#70B8F7"/><rect x="8" y="23" width="48" height="29" rx="3" fill="#89C8FA"/></svg>`,
-    memes: `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="44" rx="7" fill="#FFCC00"/><circle cx="24" cy="27" r="3.4" fill="#1D1D1F"/><circle cx="40" cy="27" r="3.4" fill="#1D1D1F"/><path d="M21 37 Q32 45 43 37" fill="none" stroke="#1D1D1F" stroke-width="2.8" stroke-linecap="round"/></svg>`,
     trash: `<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="16,16 48,16 44,54 20,54" fill="#E6EAEF" stroke="#A0A7B2" stroke-width="1.3"/><line x1="14" y1="16" x2="50" y2="16" stroke="#8C94A0" stroke-width="2.5"/></svg>`
   };
 
@@ -190,7 +188,6 @@
     prompts: makeSq('sm', '#FF5E7E', '#D1244E', `<rect x="16" y="16" width="32" height="32" rx="7" fill="#FFF"/><path d="M23 25 L29 31 L23 37" fill="none" stroke="#D1244E" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="37" x2="41" y2="37" stroke="#D1244E" stroke-width="3" stroke-linecap="round"/>`, false),
     terminal: makeSq('st', '#3B4250', '#1E222A', `<path d="M19 25 L26 32 L19 39" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/><line x1="29" y1="39" x2="42" y2="39" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>`, false),
     folder: makeSq('sl', '#76C9FA', '#308CE2', `<path d="M14 21 Q14 17 18 17 H28 L31 21 H46 Q50 21 50 25 V43 Q50 47 46 47 H18 Q14 47 14 43 Z" fill="#FFF"/>`, false),
-    memes: makeSq('s_memes', '#FFCC33', '#F59E0B', `<circle cx="24" cy="27" r="3.4" fill="#1D1D1F"/><circle cx="40" cy="27" r="3.4" fill="#1D1D1F"/><path d="M21 37 Q32 45 43 37" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round"/>`, false),
     trash: makeSq('sr', '#E4EAF0', '#B0BCC9', `<path d="M22 21 H42 L39.5 47 H24.5 Z" fill="#FFF" stroke="#6E7C8D" stroke-width="1.4"/>`, false)
   };
 
@@ -202,7 +199,6 @@
     prompts: makeSq('tm', '#FF6680', '#D92652', `<rect x="16" y="16" width="32" height="32" rx="7" fill="#FFF"/><path d="M23 25 L29 31 L23 37" fill="none" stroke="#D92652" stroke-width="3" stroke-linecap="round"/><line x1="32" y1="37" x2="41" y2="37" stroke="#D92652" stroke-width="3" stroke-linecap="round"/>`, true),
     calc: makeSq('tk', '#434A59', '#1D2028', `<rect x="16" y="15" width="32" height="9" rx="3" fill="rgba(255,255,255,0.2)"/><circle cx="22" cy="33" r="4" fill="rgba(255,255,255,0.75)"/><circle cx="32" cy="33" r="4" fill="rgba(255,255,255,0.75)"/><circle cx="42" cy="33" r="4" fill="#FF9F0A"/><circle cx="22" cy="43" r="4" fill="rgba(255,255,255,0.75)"/><circle cx="32" cy="43" r="4" fill="rgba(255,255,255,0.75)"/><circle cx="42" cy="43" r="4" fill="#FF9F0A"/>`, true),
     folder: makeSq('tl', '#78CEFF', '#288CE6', `<path d="M14 21 Q14 17 18 17 H28 L31 21 H46 Q50 21 50 25 V43 Q50 47 46 47 H18 Q14 47 14 43 Z" fill="#FFF"/>`, true),
-    memes: makeSq('t_memes', '#FFD43B', '#F59E0B', `<circle cx="24" cy="27" r="3.4" fill="#1D1D1F"/><circle cx="40" cy="27" r="3.4" fill="#1D1D1F"/><path d="M21 37 Q32 45 43 37" fill="none" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round"/>`, true),
     trash: makeSq('tr', '#D8E2EC', '#9BA8B8', `<path d="M22 21 H42 L39.5 47 H24.5 Z" fill="#FFF" stroke="#697788" stroke-width="1.4"/>`, true)
   };
 

@@ -531,8 +531,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   .era-tahoe .tahoe-widget,
   .era-tahoe .tahoe-dock,
   .era-tahoe .ios-glass-btn,
-  .era-tahoe .ios-tab-capsule,
-  .era-tahoe .ios-search-fab {
+  .era-tahoe .ios-tab-capsule {
     background: rgba(245, 246, 248, 0.96) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   INSIGHT AI OS v7 (v5) — Airy Visual Layouts, 17 Memes + Lightbox,
-   Interactive Era Gags, Playful Upgrade Overlay, Mobile iOS 26, No-JS
+   INSIGHT AI OS v7 (v5b) — Airy Visual Layouts, Per-Slide Memes + Single Zoom,
+   Interactive Era Gags, Playful Upgrade Overlay, 8-Slide Mobile Presentation, No-JS
    ========================================================================== */
 
 .site-stage {
@@ -138,12 +138,6 @@
   pointer-events: none; opacity: 0; transition: opacity 140ms ease;
 }
 .meme-trigger:hover .zoom-pill, .mob-hero-img-btn:hover .zoom-pill { opacity: 1; }
-
-.memes-bar-btn {
-  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
-  background: #181C24; color: #FFFFFF; font-size: 11px; font-weight: 700; white-space: nowrap;
-}
-.memes-bar-btn:hover { background: #005AC2; }
 
 .era-tabs {
   display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 9px;
@@ -475,7 +469,7 @@
   display: flex; flex-direction: column; gap: 7px; min-height: 0;
 }
 .seq-ql-media {
-  flex: 1; min-height: 220px; border-radius: 8px; background: #11151D; border: 1px solid #2A3240;
+  flex: 1; min-height: 220px; border-radius: 8px; background: #111111; border: 1px solid #2A3240;
   position: relative; overflow: hidden;
 }
 .seq-ql-cap { font-size: 13px; font-weight: 700; color: #161B24; }
@@ -589,34 +583,35 @@
 .t-cta:hover { background: #004DA6; }
 
 /* ==========================================================================
-   SCREEN 09 — MOBILE iOS 26 SAFARI SHELL (<= 768px)
-   ZERO fake status bar, tap targets >= 48px, opaque Content Layer
+   SCREEN 09 — MOBILE 8-SLIDE LINEAR PRESENTATION (<= 768px)
+   Unique Apple Era Styling per Slide (1..8), ZERO fake status bar,
+   tap targets >= 48px, opaque Content Layer, ZERO meme gallery / FAB
    ========================================================================== */
 .ios-shell {
   position: relative; width: 100%; max-width: 480px; height: 100%; margin: 0 auto;
   background: #FFFFFF; overflow: hidden;
 }
 .ios-top-nav {
-  position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); left: 16px; right: 16px;
-  display: flex; align-items: center; justify-content: space-between; z-index: 40; pointer-events: none;
+  position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: 14px; right: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; z-index: 40; pointer-events: none;
 }
 .ios-glass-btn {
-  pointer-events: auto; min-width: 48px; height: 48px; padding: 0 15px; border-radius: 9999px;
-  background: rgba(255,255,255,0.78); display: inline-flex; align-items: center; justify-content: center;
-  font-size: 13.5px; font-weight: 600; color: #1D1D1F; white-space: nowrap;
+  pointer-events: auto; min-width: 48px; height: 48px; padding: 0 14px; border-radius: 9999px;
+  background: rgba(255,255,255,0.88); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #1D1D1F; white-space: nowrap;
 }
 .ios-glass-circle { width: 48px; height: 48px; padding: 0; }
 
 .ios-scroll-content {
-  position: absolute; inset: 0; padding: calc(70px + env(safe-area-inset-top, 0px)) 16px calc(108px + env(safe-area-inset-bottom, 0px));
-  display: flex; flex-direction: column; gap: 12px; background: #FFFFFF;
+  position: absolute; inset: 0; padding: calc(68px + env(safe-area-inset-top, 0px)) 14px calc(94px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 11px; background: #FFFFFF;
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
   overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch;
 }
-.mob-top-meta { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-.mob-j7-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; color: #4A5260; }
-.mob-j7-segs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.mob-j7-seg { height: 4px; border-radius: 999px; background: #DCE2EA; }
+.mob-top-meta { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.mob-j7-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; color: #4A5260; }
+.mob-j7-segs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.mob-j7-seg { height: 5px; border-radius: 999px; background: #DCE2EA; }
 .mob-j7-seg.is-done { background: #16803C; }
 .mob-j7-seg.is-now  { background: #005AC2; }
 
@@ -625,67 +620,291 @@
   border-radius: 12px; background: #EEF1F6; flex-shrink: 0;
 }
 .mob-abc-btn {
-  height: 48px; min-height: 48px; border-radius: 9px;
+  height: 48px; min-height: 48px; min-width: 48px; border-radius: 9px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 600; color: #3A4250; white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; color: #3A4250; white-space: nowrap;
 }
 .mob-abc-btn.is-on { background: #FFFFFF; color: #1D1D1F; font-weight: 700; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 
 .ios-card {
-  padding: 14px 15px; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
+  padding: 13px 14px; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0;
   backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
-.ios-card-tag { font-size: 11.5px; font-weight: 700; color: #0058BD; }
-.ios-card-t { font-size: 17px; font-weight: 600; color: #1D1D1F; line-height: 1.22; }
+.ios-card-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; color: #0058BD; text-transform: uppercase; }
+.ios-card-t { font-size: 17px; font-weight: 700; color: #1D1D1F; line-height: 1.22; }
 .ios-card-p { font-size: 13.5px; line-height: 1.42; color: #363840; }
 .ios-card-p a { color: #0058BD; text-decoration: underline; word-break: break-word; }
 
 .mob-hero-img-btn {
-  width: 100%; height: 186px; min-height: 48px; border-radius: 10px; overflow: hidden;
+  width: 100%; height: 196px; min-height: 48px; border-radius: 10px; overflow: hidden;
   border: 1px solid #DCE2EA; background: #FFFFFF; position: relative; display: block;
 }
-.mob-meme-strip {
-  display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch;
+.mob-hero-img-btn.mob-dark-frame {
+  background: #111111 !important; border-color: #2B3340 !important;
 }
-.mob-meme-chip {
-  flex: 0 0 132px; height: 102px; min-height: 48px; border-radius: 10px; overflow: hidden;
-  border: 1px solid #DCE2EA; background: #FFFFFF; padding: 3px;
-}
+.mob-hero-img-btn.mob-tall-frame { height: 224px; }
+.mob-hero-img-btn.mob-compact-frame { height: 174px; }
+.mob-2col-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mob-2col-imgs .mob-hero-img-btn { height: 156px; }
+
 .ios-primary-btn {
-  width: 100%; height: 48px; min-height: 48px; flex-shrink: 0; padding: 0 16px; border-radius: 12px;
-  background: #005AC2; color: #FFFFFF; font-size: 14.5px; font-weight: 600;
+  width: 100%; height: 48px; min-height: 48px; min-width: 48px; flex-shrink: 0; padding: 0 14px; border-radius: 12px;
+  background: #005AC2; color: #FFFFFF; font-size: 14px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; text-decoration: none;
 }
 .ios-secondary-btn {
-  width: 100%; height: 48px; min-height: 48px; flex-shrink: 0; padding: 0 16px; border-radius: 12px;
-  background: #EEF1F6; color: #1D1D1F; font-size: 14px; font-weight: 600;
+  width: 100%; height: 48px; min-height: 48px; min-width: 48px; flex-shrink: 0; padding: 0 12px; border-radius: 12px;
+  background: #EEF1F6; color: #1D1D1F; font-size: 13px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; text-decoration: none;
 }
 .mob-video-box {
-  width: 100%; border-radius: 10px; overflow: hidden; background: #0E121B; aspect-ratio: 16 / 9;
+  width: 100%; border-radius: 10px; overflow: hidden; background: #000000; aspect-ratio: 16 / 9;
 }
 .mob-video-box video { width: 100%; height: 100%; object-fit: contain; display: block; }
 
+.mob-era-tabs {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.mob-era-tab {
+  min-height: 48px; min-width: 48px; padding: 0 8px; border-radius: 10px;
+  background: #EEF1F6; color: #2D3642; font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+}
+.mob-era-tab.is-active { background: #005AC2; color: #FFFFFF; }
+
+.mob-spheres-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.mob-sphere-tile {
+  min-height: 54px; min-width: 48px; padding: 8px 11px; border-radius: 10px;
+  background: #F4F7FC; border: 1px solid #D5DFEC; text-align: left;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+}
+.mob-sphere-tile span { font-size: 11px; font-weight: 700; color: #005AC2; }
+.mob-sphere-tile strong { font-size: 13.5px; color: #161B24; }
+
+.mob-steps-list { display: flex; flex-direction: column; gap: 7px; }
+.mob-step-item {
+  padding: 10px 12px; border-radius: 10px; background: #F5F6F8; border: 1px solid #DCE2EA;
+  font-size: 12.5px; line-height: 1.38; color: #262C36;
+}
+.mob-step-item.is-sel-lvl { background: #EAF3FF; border-color: #005AC2; }
+.mob-step-item strong { display: block; font-size: 13px; color: #0058BD; margin-bottom: 2px; }
+
+.mob-cmd-box {
+  background: #161A22; color: #F2F6FC; padding: 10px 12px; border-radius: 10px;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11.5px; line-height: 1.45;
+  word-break: break-all;
+}
+
+.mob-meme-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mob-meme-pill {
+  min-height: 48px; min-width: 48px; padding: 4px 6px; border-radius: 10px;
+  background: #E9EEF5; color: #1E2734; font-size: 11.5px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15;
+}
+.mob-meme-pill.is-on { background: #005AC2; color: #FFFFFF; }
+
 .ios-bottom-dock {
-  position: absolute; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  display: flex; align-items: center; gap: 10px; z-index: 50;
+  position: absolute; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; z-index: 50;
 }
 .ios-tab-capsule {
-  flex: 1; height: 62px; padding: 5px; border-radius: 9999px; background: rgba(255,255,255,0.72);
-  display: grid; grid-template-columns: repeat(3, 1fr); align-items: center;
+  flex: 1; height: 60px; padding: 5px; border-radius: 9999px; background: rgba(255,255,255,0.92);
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center;
+  border: 1px solid rgba(15, 23, 42, 0.12);
 }
-.ios-tab-item {
-  height: 52px; min-height: 48px; border-radius: 9999px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 3px; font-size: 11px; font-weight: 600; color: #2C2C30; white-space: nowrap;
+.mob-nav-btn {
+  height: 48px; min-height: 48px; min-width: 48px; padding: 0 12px; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13.5px; font-weight: 700; color: #1D1D1F; white-space: nowrap;
 }
-.ios-tab-item.is-active { background: rgba(0,122,255,0.14); color: #0058BD; }
-.ios-search-fab {
-  width: 62px; height: 62px; flex: 0 0 62px; border-radius: 50%; background: rgba(255,255,255,0.76);
-  display: flex; align-items: center; justify-content: center; color: #1D1D1F;
+.mob-nav-btn.is-next { background: #005AC2; color: #FFFFFF; }
+.mob-nav-btn.is-prev { background: #EEF1F6; color: #1D1D1F; }
+.mob-nav-btn.is-mid  { min-width: 72px; padding: 0 10px; font-size: 12.5px; color: #0058BD; background: rgba(0, 90, 194, 0.08); }
+.mob-nav-btn:disabled { opacity: 0.38; cursor: default; }
+
+/* ---- PER-SLIDE AUTHENTIC APPLE ERA THEMES ON MOBILE (1..8) ---- */
+
+/* Slide 1: 1977 Apple II CRT (Black + Phosphor Green) */
+.ios-shell.mob-s1, .ios-shell.mob-s1 .ios-scroll-content {
+  background: #000000; color: #32FF32;
+  font-family: "JetBrains Mono", "Menlo", monospace;
+}
+.ios-shell.mob-s1 .ios-scroll-content::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.18) 2px 4px);
+}
+.ios-shell.mob-s1 .ios-glass-btn {
+  background: #000000; color: #32FF32; border: 2px solid #32FF32; border-radius: 0;
+  backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
+}
+.ios-shell.mob-s1 .mob-j7-top { color: #32FF32; }
+.ios-shell.mob-s1 .mob-j7-seg { background: #143A14; border-radius: 0; }
+.ios-shell.mob-s1 .mob-j7-seg.is-now { background: #32FF32; }
+.ios-shell.mob-s1 .mob-abc { background: #000000; border: 2px solid #32FF32; border-radius: 0; }
+.ios-shell.mob-s1 .mob-abc-btn { color: #32FF32; border-radius: 0; border: 1px solid transparent; }
+.ios-shell.mob-s1 .mob-abc-btn.is-on { background: #32FF32; color: #000000; }
+.ios-shell.mob-s1 .ios-card { background: #050B05; border: 2px solid #32FF32; border-radius: 0; color: #32FF32; }
+.ios-shell.mob-s1 .ios-card-tag { color: #000000; background: #32FF32; padding: 2px 7px; align-self: flex-start; }
+.ios-shell.mob-s1 .ios-card-t, .ios-shell.mob-s1 .ios-card-p { color: #32FF32; }
+.ios-shell.mob-s1 .mob-hero-img-btn { border: 2px solid #32FF32; border-radius: 0; background: #050B05; }
+.ios-shell.mob-s1 .ios-primary-btn { background: #32FF32; color: #000000; border-radius: 0; }
+.ios-shell.mob-s1 .ios-secondary-btn { background: #000000; color: #32FF32; border: 2px solid #32FF32; border-radius: 0; }
+.ios-shell.mob-s1 .ios-tab-capsule {
+  background: #000000; border: 2px solid #32FF32; border-radius: 0;
+  backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
+}
+.ios-shell.mob-s1 .mob-nav-btn { border-radius: 0; }
+.ios-shell.mob-s1 .mob-nav-btn.is-prev { background: #000000; color: #32FF32; border: 1.5px solid #32FF32; }
+.ios-shell.mob-s1 .mob-nav-btn.is-mid  { background: #0A240A; color: #32FF32; }
+.ios-shell.mob-s1 .mob-nav-btn.is-next { background: #32FF32; color: #000000; }
+
+/* Slide 2: 1984 Macintosh System 1 (1-bit Black & White) */
+.ios-shell.mob-s2 .ios-scroll-content {
+  background-color: #FFFFFF;
+  background-image: repeating-conic-gradient(#000000 0% 25%, #FFFFFF 0% 50%);
+  background-size: 2px 2px;
+  color: #000000;
+  font-family: "Geneva", "Helvetica Neue", -apple-system, sans-serif;
+}
+.ios-shell.mob-s2 .ios-glass-btn {
+  background: #FFFFFF; color: #000000; border: 2px solid #000000; border-radius: 0;
+  box-shadow: 2px 2px 0 #000000; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.ios-shell.mob-s2 .mob-top-meta { background: #FFFFFF; border: 2px solid #000000; padding: 8px 10px; box-shadow: 2px 2px 0 #000; }
+.ios-shell.mob-s2 .mob-j7-top { color: #000000; }
+.ios-shell.mob-s2 .mob-j7-seg { background: #FFFFFF; border: 1px solid #000000; border-radius: 0; }
+.ios-shell.mob-s2 .mob-j7-seg.is-done, .ios-shell.mob-s2 .mob-j7-seg.is-now { background: #000000; }
+.ios-shell.mob-s2 .ios-card {
+  background: #FFFFFF; border: 2px solid #000000; border-radius: 0; box-shadow: 3px 3px 0 #000000; color: #000000;
+}
+.ios-shell.mob-s2 .ios-card-tag { color: #000000; border-bottom: 1.5px solid #000000; padding-bottom: 3px; }
+.ios-shell.mob-s2 .ios-card-t, .ios-shell.mob-s2 .ios-card-p, .ios-shell.mob-s2 .ios-card-p a { color: #000000; }
+.ios-shell.mob-s2 .mob-hero-img-btn { border: 2px solid #000000; border-radius: 0; background: #FFFFFF; }
+.ios-shell.mob-s2 .s1-chk { min-height: 48px; width: 100%; text-align: left; padding: 8px 12px; }
+.ios-shell.mob-s2 .ios-primary-btn { background: #000000; color: #FFFFFF; border: 2px solid #000000; border-radius: 4px; }
+.ios-shell.mob-s2 .ios-secondary-btn { background: #FFFFFF; color: #000000; border: 2px solid #000000; border-radius: 4px; }
+.ios-shell.mob-s2 .ios-tab-capsule {
+  background: #FFFFFF; border: 2px solid #000000; border-radius: 0; box-shadow: 3px 3px 0 #000000;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.ios-shell.mob-s2 .mob-nav-btn { border-radius: 4px; }
+.ios-shell.mob-s2 .mob-nav-btn.is-prev { background: #FFFFFF; color: #000000; border: 2px solid #000000; }
+.ios-shell.mob-s2 .mob-nav-btn.is-mid  { background: #FFFFFF; color: #000000; border: 1.5px solid #000000; }
+.ios-shell.mob-s2 .mob-nav-btn.is-next { background: #000000; color: #FFFFFF; }
+
+/* Slide 3: 1997 Mac OS 8/9 Platinum (Apple Purple + Beveled Grey) */
+.ios-shell.mob-s3 .ios-scroll-content {
+  background: #63639C;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, rgba(0,0,0,0.04) 2px 4px);
+}
+.ios-shell.mob-s3 .ios-glass-btn {
+  background: #DDDDDD; color: #000000; border: 1.5px solid #000000; border-radius: 4px;
+  box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #888888;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.ios-shell.mob-s3 .mob-top-meta {
+  background: #DDDDDD; border: 1px solid #000000; padding: 8px 10px;
+  box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #888888;
+}
+.ios-shell.mob-s3 .mob-j7-top { color: #111122; }
+.ios-shell.mob-s3 .mob-j7-seg.is-now { background: #5252A3; }
+.ios-shell.mob-s3 .ios-card {
+  background: #ECECF2; border: 1px solid #000000; border-radius: 2px;
+  box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #888888, 2px 3px 0 rgba(0,0,0,0.28);
+}
+.ios-shell.mob-s3 .ios-card-tag { color: #5252A3; }
+.ios-shell.mob-s3 .mob-era-tab { background: #DCDCE6; border: 1px solid #777788; border-radius: 3px; color: #1A1A28; }
+.ios-shell.mob-s3 .mob-era-tab.is-active { background: #5252A3; color: #FFFFFF; border-color: #2E2E68; }
+.ios-shell.mob-s3 .ios-primary-btn {
+  background: linear-gradient(180deg, #EFEFEF 0%, #CCCCCC 100%); color: #000000;
+  border: 2px solid #000000; border-radius: 5px; box-shadow: inset 1px 1px 0 #FFFFFF;
+}
+.ios-shell.mob-s3 .ios-tab-capsule {
+  background: #DDDDDD; border: 1.5px solid #000000; border-radius: 6px;
+  box-shadow: inset 1px 1px 0 #FFFFFF, inset -1px -1px 0 #888888;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.ios-shell.mob-s3 .mob-nav-btn { border-radius: 4px; }
+.ios-shell.mob-s3 .mob-nav-btn.is-prev { background: #EFEFEF; border: 1px solid #444; color: #000; }
+.ios-shell.mob-s3 .mob-nav-btn.is-mid  { background: #FFFFFF; border: 1px solid #666; color: #5252A3; }
+.ios-shell.mob-s3 .mob-nav-btn.is-next { background: #5252A3; color: #FFFFFF; border: 1px solid #2E2E68; }
+
+/* Slide 4: 2009 Mac OS X Snow Leopard (Aurora Dark + Aqua Silver/Blue) */
+.ios-shell.mob-s4 .ios-scroll-content {
+  background: linear-gradient(180deg, #0D102A 0%, #241345 48%, #0E1832 100%);
+}
+.ios-shell.mob-s4 .mob-top-meta {
+  background: rgba(242, 245, 250, 0.94); padding: 8px 10px; border-radius: 8px; border: 1px solid #9AA5B8;
+}
+.ios-shell.mob-s4 .ios-card {
+  background: #FFFFFF; border: 1px solid #8E9BAE; border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.ios-shell.mob-s4 .ios-card-tag { color: #245392; }
+.ios-shell.mob-s4 .ios-primary-btn {
+  background: linear-gradient(180deg, #7AB8F8 0%, #3E8AE8 47%, #1F6CD4 51%, #4EA2F5 100%);
+  border: 1px solid #245392; border-radius: 999px;
+}
+.ios-shell.mob-s4 .ios-tab-capsule {
+  background: linear-gradient(180deg, rgba(244,247,252,0.95) 0%, rgba(214,222,234,0.96) 100%);
+  border: 1px solid #7E8A9C;
+}
+.ios-shell.mob-s4 .mob-nav-btn.is-next {
+  background: linear-gradient(180deg, #7AB8F8 0%, #2B78DF 50%, #4EA2F5 100%);
+}
+
+/* Slide 5: 2014 OS X Yosemite (Warm Sunset Top + Flat Light Cards) */
+.ios-shell.mob-s5 .ios-scroll-content {
+  background: linear-gradient(180deg, #F6CEB0 0%, #DF9BA4 24%, #F2F4F8 52%, #ECEFF5 100%);
+}
+.ios-shell.mob-s5 .mob-top-meta {
+  background: rgba(255, 255, 255, 0.94); padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(0,0,0,0.08);
+}
+.ios-shell.mob-s5 .ios-card {
+  background: #FFFFFF; border: 1px solid #D3DAE6; border-radius: 10px;
+}
+.ios-shell.mob-s5 .yos-seg-btn { min-height: 48px; }
+
+/* Slide 6: 2024 macOS Sequoia — Practice (Blue-Amber Gradient + Dark #111 Frames) */
+.ios-shell.mob-s6 .ios-scroll-content {
+  background: linear-gradient(180deg, #1B4CB8 0%, #5B6BC0 26%, #F3F5FA 52%, #EDF1F7 100%);
+}
+.ios-shell.mob-s6 .mob-top-meta {
+  background: rgba(255, 255, 255, 0.95); padding: 8px 10px; border-radius: 10px;
+}
+.ios-shell.mob-s6 .ios-card {
+  background: #FFFFFF; border: 1px solid #D8E0EC; border-radius: 14px;
+}
+
+/* Slide 7: 2024 macOS Sequoia — 7 Spheres & Challenge (Indigo Studio) */
+.ios-shell.mob-s7 .ios-scroll-content {
+  background: linear-gradient(180deg, #1C3D9E 0%, #5A47B8 26%, #F4F5FA 52%, #EEF0F8 100%);
+}
+.ios-shell.mob-s7 .mob-top-meta {
+  background: rgba(255, 255, 255, 0.95); padding: 8px 10px; border-radius: 10px;
+}
+.ios-shell.mob-s7 .ios-card {
+  background: #FFFFFF; border: 1px solid #D8E0EC; border-radius: 14px;
+}
+
+/* Slide 8: 2026 macOS Tahoe / iOS 26 Liquid Glass (Sky Blue + Strictly Opaque Content) */
+.ios-shell.mob-s8 .ios-scroll-content {
+  background: linear-gradient(180deg, #74BCEF 0%, #3795E6 28%, #EBF4FD 56%, #E5EFFB 100%);
+}
+.ios-shell.mob-s8 .mob-top-meta {
+  background: #FFFFFF; padding: 8px 11px; border-radius: 12px; border: 1px solid rgba(15, 23, 42, 0.08);
+}
+.ios-shell.mob-s8 .ios-card {
+  background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.ios-shell.mob-s8 .ios-tab-capsule {
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
 }
 
 /* ==========================================================================
-   OPAQUE INTERACTIVE MODAL + MEMES (17) GALLERY + FULLSCREEN LIGHTBOX
+   OPAQUE INTERACTIVE MODAL + FULLSCREEN SINGLE-IMAGE LIGHTBOX
    ========================================================================== */
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 300; background: rgba(10, 16, 28, 0.58);
@@ -734,21 +953,7 @@
 }
 .btn-copy-sm:hover { background: #004DA6; }
 
-/* 17-Meme Gallery Grid */
-.memes-gallery-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-}
-.meme-gal-item {
-  border: 1px solid #DCE2EA; border-radius: 10px; background: #F7F9FC; padding: 8px;
-  display: flex; flex-direction: column; gap: 6px; text-align: left;
-}
-.meme-gal-item:hover { border-color: #005AC2; background: #EEF5FF; }
-.meme-gal-img {
-  width: 100%; height: 150px; object-fit: contain; background: #FFFFFF; border-radius: 6px;
-}
-.meme-gal-cap { font-size: 12px; font-weight: 600; color: #1D1D1F; line-height: 1.3; }
-
-/* Fullscreen Lightbox (Webinar Presenter Ready!) */
+/* Fullscreen Lightbox (Single Meme / Image Zoom) */
 .lightbox {
   position: fixed; inset: 0; z-index: 420; background: rgba(6, 10, 18, 0.94);
   display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; gap: 14px;
@@ -818,7 +1023,6 @@
   .modal-card { border-radius: 20px 20px 14px 14px; max-height: 86vh; }
   .modal-close { min-height: 48px; }
   .btn-copy-sm { min-height: 48px; padding: 0 16px; font-size: 13.5px; }
-  .memes-gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .calc-grid, .calc-result, .ba-grid { grid-template-columns: 1fr; }
   .lb-img { max-width: 100%; max-height: calc(100vh - 190px); }
 }
